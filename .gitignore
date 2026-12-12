@@ -1,0 +1,23 @@
+# Secrets: never commit
+.env
+*service-account*.json
+credentials*.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Data: ignore contents, keep the folder skeleton
+data/*
+!data/*/
+data/*/*
+!data/*/.gitkeep
+
+# Editors / OS
+.vscode/
+.DS_Store
+Thumbs.db

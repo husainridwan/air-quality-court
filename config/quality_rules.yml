@@ -1,0 +1,34 @@
+rules:
+  - id: very_high_value
+    description: Above the US AQI scale; may be smoke or dust, or a fault
+    severity: suspect
+    params:
+      above_ug_m3: 500
+
+  - id: impossible_high_value
+    description: Beyond the highest range a BAM-1020 monitor can be set to
+    severity: reject
+    params:
+      above_ug_m3: 10000
+
+  - id: missing_value
+    description: Nothing to score; the monitor is not reporting any data
+    severity: reject
+    params:
+      codes: [-999]
+
+  - id: negative_value
+    description: Instruments can read slightly below zero in clean air
+    severity: suspect
+    params:
+      below_ug_m3: 0
+
+  - id: stuck_value
+    description: A frozen sensor looks like calm air
+    severity: suspect
+    params:
+      hours: 6
+
+  - id: duplicate_reading
+    description: The extra copy would be counted twice
+    severity: reject

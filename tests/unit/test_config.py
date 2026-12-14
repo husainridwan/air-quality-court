@@ -49,3 +49,14 @@ def test_rules_have_unique_ids_and_known_severity():
 
 def test_openaq_limit_is_respected():
     assert load_yaml(CONFIG / "sources.yml")["openaq"]["requests_per_minute"] <= 60
+
+
+def test_twenty_cities_each_with_a_usable_monitor():
+    cities = load_yaml(CONFIG / "cities.yml")["cities"]
+    assert len(cities) == 20
+    assert len({city["city_id"] for city in cities}) == 20
+    for city in cities:
+        assert city["monitors"], city["name"]
+        for monitor in city["monitors"]:
+            assert {"location_id", "sensor_id", "kind", "licence"} <= monitor.keys()
+            assert monitor["licence"], city["name"]

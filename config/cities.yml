@@ -1,7 +1,465 @@
 cities:
-  - city_id: london
-    name: London
-    country_code: GB
-    lat: 51.5072
-    lon: -0.1276
-    monitors: []
+- city_id: nairobi
+  name: Nairobi
+  country_code: KE
+  lat: -1.28333
+  lon: 36.81667
+  monitors:
+  - location_id: 5199863
+    sensor_id: 13691749
+    name: Kihumo Village || Antenna Array
+    lat: -1.2618359714875163
+    lon: 36.686049384630266
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+- city_id: delhi
+  name: Delhi
+  country_code: IN
+  lat: 28.65195
+  lon: 77.23149
+  monitors:
+  - location_id: 8118
+    sensor_id: 23534
+    name: New Delhi
+    lat: 28.63576
+    lon: 77.22445
+    kind: reference
+    provider: AirNow
+    licence: US Public Domain
+- city_id: mumbai
+  name: Mumbai
+  country_code: IN
+  lat: 19.07283
+  lon: 72.88261
+  monitors:
+  - location_id: 8039
+    sensor_id: 23320
+    name: Mumbai
+    lat: 19.07283
+    lon: 72.88261
+    kind: reference
+    provider: AirNow
+    licence: US Public Domain
+- city_id: lagos
+  name: Lagos
+  country_code: NG
+  lat: 6.45407
+  lon: 3.39467
+  monitors:
+  - location_id: 5350409
+    sensor_id: 13843860
+    name: LASWA - Five Cowries Terminal
+    lat: 6.442321082249053
+    lon: 3.4274247088200775
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+  - location_id: 4903422
+    sensor_id: 13466606
+    name: Dolphin Estate - Lagos
+    lat: 6.45829
+    lon: 3.415643
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+  - location_id: 5516338
+    sensor_id: 13923456
+    name: MARINA INTERCHANGE STATION
+    lat: 6.4461
+    lon: 3.395
+    kind: low-cost
+    provider: IQAir
+    licence: CC BY 4.0
+- city_id: kampala
+  name: Kampala
+  country_code: UG
+  lat: 0.31628
+  lon: 32.58219
+  monitors:
+  - location_id: 6114036
+    sensor_id: 14513205
+    name: Ntinda
+    lat: 0.360209
+    lon: 32.610756
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+  - location_id: 5714432
+    sensor_id: 14069448
+    name: Makerere University Weather Station
+    lat: 0.33354
+    lon: 32.56861
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+- city_id: beijing
+  name: Beijing
+  country_code: CN
+  lat: 39.9075
+  lon: 116.39723
+  monitors:
+  - location_id: 2836346
+    sensor_id: 9142910
+    name: Chunxiu Lu
+    lat: 39.93774276385757
+    lon: 116.44345512863647
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+- city_id: bangkok
+  name: Bangkok
+  country_code: TH
+  lat: 13.75398
+  lon: 100.50144
+  monitors:
+  - location_id: 1236053
+    sensor_id: 6530291
+    name: Suwannaramwittayakom school 1, Bangkok Noi, Bangkok
+    lat: 13.76312579330489
+    lon: 100.47612901861227
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+  - location_id: 2692433
+    sensor_id: 8694745
+    name: Soi Rimthang Rotfai 3
+    lat: 13.723917563386962
+    lon: 100.4896320971784
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+  - location_id: 2692642
+    sensor_id: 8695097
+    name: Suriya Thep Alley
+    lat: 13.749383457371344
+    lon: 100.47691024942468
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+- city_id: jakarta
+  name: Jakarta
+  country_code: ID
+  lat: -6.21462
+  lon: 106.84513
+  monitors:
+  - location_id: 1367443
+    sensor_id: 6658670
+    name: Depok
+    lat: -6.409456
+    lon: 106.856152
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+- city_id: dubai
+  name: Dubai
+  country_code: AE
+  lat: 25.07725
+  lon: 55.30927
+  monitors:
+  - location_id: 3092518
+    sensor_id: 10833851
+    name: Serena
+    lat: 25.03432
+    lon: 55.28811
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+  - location_id: 3099020
+    sensor_id: 10877520
+    name: Dubai Motor City
+    lat: 25.046136176968492
+    lon: 55.24946085563235
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+  - location_id: 6096447
+    sensor_id: 14384841
+    name: Business Bay
+    lat: 25.18014
+    lon: 55.25271
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+- city_id: paris
+  name: Paris
+  country_code: FR
+  lat: 48.85341
+  lon: 2.3488
+  monitors:
+  - location_id: 4313237
+    sensor_id: 14152705
+    name: Pont de Grenelle
+    lat: 48.85017
+    lon: 2.27918
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+  - location_id: 6091141
+    sensor_id: 14346051
+    name: Antony
+    lat: 48.749770294002616
+    lon: 2.301734033627039
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+  - location_id: 3294674
+    sensor_id: 11493999
+    name: Montesson
+    lat: 48.9061126
+    lon: 2.1188925
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+- city_id: berlin
+  name: Berlin
+  country_code: DE
+  lat: 52.52437
+  lon: 13.41053
+  monitors:
+  - location_id: 3349325
+    sensor_id: 11893866
+    name: Berlin-Neukoelln Donaustrasse North
+    lat: 52.484552777362225
+    lon: 13.431048712609622
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+  - location_id: 6153720
+    sensor_id: 14807406
+    name: Prinzregentenstr. Berlin
+    lat: 52.48696690640685
+    lon: 13.333470065605942
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+  - location_id: 5130523
+    sensor_id: 13641052
+    name: Berlin Spandau Paulsternstraße
+    lat: 52.5428219
+    lon: 13.246057
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+- city_id: madrid
+  name: Madrid
+  country_code: ES
+  lat: 40.4165
+  lon: -3.70256
+  monitors:
+  - location_id: 6141299
+    sensor_id: 14713967
+    name: Centro
+    lat: 40.4142134
+    lon: -3.6991089
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+  - location_id: 3273173
+    sensor_id: 11333896
+    name: El Cañaveral - Villas Amazonia
+    lat: 40.408542
+    lon: -3.557906
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+  - location_id: 4028574
+    sensor_id: 12758333
+    name: Majadahonda
+    lat: 40.476331
+    lon: -3.847945
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+- city_id: warsaw
+  name: Warsaw
+  country_code: PL
+  lat: 52.22977
+  lon: 21.01178
+  monitors:
+  - location_id: 5075698
+    sensor_id: 14153173
+    name: Warsaw (Hala Mirowska)
+    lat: 52.238825145319
+    lon: 20.998092967667162
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+  - location_id: 2872756
+    sensor_id: 9414057
+    name: Biala
+    lat: 52.238607
+    lon: 20.990778
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+  - location_id: 3270912
+    sensor_id: 11316524
+    name: Sowińskiego 25
+    lat: 52.224002
+    lon: 20.935344
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+- city_id: new-york
+  name: New York
+  country_code: US
+  lat: 40.71427
+  lon: -74.00597
+  monitors:
+  - location_id: 928
+    sensor_id: 5077566
+    name: Jersey City FH
+    lat: 40.725452
+    lon: -74.052292
+    kind: reference
+    provider: AirNow
+    licence: US Public Domain
+  - location_id: 4727343
+    sensor_id: 13322775
+    name: E Houston St between Clinton St & Attorney St
+    lat: 40.72113218678927
+    lon: -73.98342130198078
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+  - location_id: 5066205
+    sensor_id: 13594427
+    name: Hamilton Park, Jersey City
+    lat: 40.728854
+    lon: -74.046405
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+- city_id: los-angeles
+  name: Los Angeles
+  country_code: US
+  lat: 34.05223
+  lon: -118.24368
+  monitors:
+  - location_id: 7936
+    sensor_id: 25196
+    name: Los Angeles - N. Mai
+    lat: 34.066429
+    lon: -118.226755
+    kind: reference
+    provider: AirNow
+    licence: US Public Domain
+  - location_id: 4433531
+    sensor_id: 13071509
+    name: 'LA State Historic Park '
+    lat: 34.067871
+    lon: -118.229004
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+  - location_id: 3400965
+    sensor_id: 12178372
+    name: Elysian Heights (Preston Ave)
+    lat: 34.08740512984364
+    lon: -118.2519679323237
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+- city_id: toronto
+  name: Toronto
+  country_code: CA
+  lat: 43.70643
+  lon: -79.39864
+  monitors:
+  - location_id: 7570
+    sensor_id: 5077866
+    name: Toronto Downtown
+    lat: 43.645451
+    lon: -79.3891
+    kind: reference
+    provider: AirNow
+    licence: US Public Domain
+  - location_id: 6139385
+    sensor_id: 14699804
+    name: Woodmount, North of Mortimer
+    lat: 43.69235597941228
+    lon: -79.31825147413163
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+  - location_id: 4811068
+    sensor_id: 14152910
+    name: North York
+    lat: 43.765533
+    lon: -79.426576
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+- city_id: sao-paulo
+  name: Sao Paulo
+  country_code: BR
+  lat: -23.5475
+  lon: -46.63611
+  monitors:
+  - location_id: 6139516
+    sensor_id: 14700785
+    name: São Paulo
+    lat: -23.6473149
+    lon: -46.6643635
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+- city_id: lima
+  name: Lima
+  country_code: PE
+  lat: -12.04318
+  lon: -77.02824
+  monitors:
+  - location_id: 5250148
+    sensor_id: 13728356
+    name: Quebrada Verde, Pachacamac
+    lat: -12.20869
+    lon: -76.879894
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+- city_id: sydney
+  name: Sydney
+  country_code: AU
+  lat: -33.86785
+  lon: 151.20732
+  monitors:
+  - location_id: 1544061
+    sensor_id: 6910832
+    name: Anzac Memorial
+    lat: -33.8757279
+    lon: 151.1388636
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+  - location_id: 3772130
+    sensor_id: 12531212
+    name: Ingalara Ave
+    lat: -33.707748
+    lon: 151.113155
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+  - location_id: 1601414
+    sensor_id: 7006174
+    name: Caringbah NSW
+    lat: -34.0467846944686
+    lon: 151.1229561199615
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0
+- city_id: melbourne
+  name: Melbourne
+  country_code: AU
+  lat: -37.814
+  lon: 144.96332
+  monitors:
+  - location_id: 2878674
+    sensor_id: 9458479
+    name: Moonee Ponds (Mason Square, Top of Rise)
+    lat: -37.765431408016745
+    lon: 144.92159283860687
+    kind: low-cost
+    provider: AirGradient
+    licence: CC BY 4.0

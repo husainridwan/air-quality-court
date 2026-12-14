@@ -1,0 +1,63 @@
+target_cities: 20
+min_hours: 540          # 75% of the last 30 days
+min_age_days: 365
+min_distinct_values: 3  # fewer looks like a stuck sensor
+max_sensors_per_city: 3
+max_stations_per_city: 15
+allowed_licences:       # matched as "licence name contains this"
+  - US Public Domain
+  - UK OGL
+  - ODC-BY
+  - CC BY 4.0
+cities:                 # candidates, in order of preference; mix the continents
+  - {name: London, country_code: GB}
+  - {name: Nairobi, country_code: KE}
+  - {name: Delhi, country_code: IN}
+  - {name: Mumbai, country_code: IN}
+  - {name: Lagos, country_code: NG}
+  - {name: Accra, country_code: GH}
+  - {name: Kampala, country_code: UG}
+  - {name: Johannesburg, country_code: ZA}
+  - {name: Cairo, country_code: EG}
+  - {name: Beijing, country_code: CN}
+  - {name: Tokyo, country_code: JP}
+  - {name: Bangkok, country_code: TH}
+  - {name: Jakarta, country_code: ID}
+  - {name: Dubai, country_code: AE}
+  - {name: Paris, country_code: FR}
+  - {name: Berlin, country_code: DE}
+  - {name: Madrid, country_code: ES}
+  - {name: Warsaw, country_code: PL}
+  - {name: New York, country_code: US}
+  - {name: Los Angeles, country_code: US}
+  - {name: Mexico City, country_code: MX}
+  - {name: Toronto, country_code: CA}
+  - {name: Sao Paulo, country_code: BR}
+  - {name: Santiago, country_code: CL}
+  - {name: Bogota, country_code: CO}
+  - {name: Lima, country_code: PE}
+  - {name: Sydney, country_code: AU}
+  - {name: Melbourne, country_code: AU}
+  - {name: Auckland, country_code: NZ}
+  # extra candidates, used only if the ones above don't reach the target
+  - {name: Chicago, country_code: US}
+  - {name: Boston, country_code: US}
+  - {name: Seattle, country_code: US}
+  - {name: Vancouver, country_code: CA}
+  - {name: Montreal, country_code: CA}
+  - {name: Amsterdam, country_code: NL}
+  - {name: Rome, country_code: IT}
+  - {name: Vienna, country_code: AT}
+  - {name: Stockholm, country_code: SE}
+  - {name: Lisbon, country_code: PT}
+  - {name: Hanoi, country_code: VN}
+  - {name: Kathmandu, country_code: NP}
+  - {name: Dhaka, country_code: BD}
+  - {name: Manila, country_code: PH}
+  - {name: Tashkent, country_code: UZ}
+  - {name: Addis Ababa, country_code: ET}
+  - {name: Dakar, country_code: SN}
+  - {name: Guadalajara, country_code: MX}
+  - {name: Brisbane, country_code: AU}
+  - {name: Medellin, country_code: CO}
+  - {name: Quito, country_code: EC}

@@ -12,3 +12,6 @@ lint:
 
 format:
 	uv run ruff format .
+
+snapshot:
+	uv run python -m aqcourt.ingest.forecast

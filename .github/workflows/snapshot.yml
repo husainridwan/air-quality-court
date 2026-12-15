@@ -1,0 +1,53 @@
+name: Daily forecast snapshot
+
+on:
+  schedule:
+    - cron: "30 6 * * *"      # 06:30 UTC every day
+  workflow_dispatch:           # adds a "Run workflow" button
+
+permissions:
+  contents: write              # so the job can push the data branch
+
+concurrency:
+  group: snapshot              # never two snapshot runs at once
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --locked
+
+      - name: Restore earlier snapshots
+        run: |
+          # Put earlier snapshots back, so today's files that already exist are skipped.
+          if git ls-remote --exit-code --heads origin data >/dev/null; then
+            git fetch --depth=1 origin data
+            git worktree add -B data ../data-branch FETCH_HEAD
+            mkdir -p data/raw/forecast
+            cp -r ../data-branch/forecast/. data/raw/forecast/
+          else
+            git worktree add --orphan -b data ../data-branch
+          fi
+
+      - name: Take today's snapshot
+        id: snapshot
+        run: uv run python -m aqcourt.ingest.forecast
+
+      - name: Save to the data branch
+        if: success() || steps.snapshot.conclusion == 'failure'
+        run: |
+          mkdir -p ../data-branch/forecast
+          cp -r data/raw/forecast/. ../data-branch/forecast/
+          cd ../data-branch
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A forecast
+          if git diff --cached --quiet; then
+            echo "nothing new"
+          else
+            git commit -m "Forecast snapshot $(date -u +%Y-%m-%d)"
+            git push origin data
+          fi

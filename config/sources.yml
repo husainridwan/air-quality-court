@@ -2,6 +2,7 @@ open_meteo:
   base_url: https://air-quality-api.open-meteo.com/v1/air-quality
   timeout_seconds: 30
   max_retries: 3
+  forecast_days: 5
 
 openaq:
   base_url: https://api.openaq.org/v3

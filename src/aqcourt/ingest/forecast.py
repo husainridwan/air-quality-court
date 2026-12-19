@@ -1,7 +1,5 @@
 """Save today's PM2.5 forecast for every city, exactly as received."""
 
-import json
-import os
 import sys
 import time
 from collections.abc import Callable
@@ -11,6 +9,7 @@ from pathlib import Path
 import httpx
 
 from aqcourt.config import load_yaml
+from aqcourt.ingest.files import write_json_atomic
 from aqcourt.ingest.http import get_json
 
 RAW_ROOT = Path("data/raw/forecast")
@@ -42,19 +41,6 @@ def snapshot_path(root: Path, city_id: str, fetched_at: datetime) -> Path:
     """root/date=YYYY-MM-DD/<city_id>.json, using the UTC date."""
     date = fetched_at.astimezone(UTC).date()
     return root / f"date={date}" / f"{city_id}.json"
-
-
-def write_json_atomic(path: Path, data: dict) -> None:
-    """Write to a temporary file beside path, then rename it over path."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary_path = path.with_name(f"{path.name}.tmp")
-    try:
-        with temporary_path.open("w", encoding="utf-8") as file:
-            json.dump(data, file, ensure_ascii=False, indent=2)
-            file.write("\n")
-        os.replace(temporary_path, path)
-    finally:
-        temporary_path.unlink(missing_ok=True)
 
 
 def take_snapshot(

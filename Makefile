@@ -15,3 +15,6 @@ format:
 
 snapshot:
 	uv run python -m aqcourt.ingest.forecast
+
+measurements:
+	uv run --env-file .env python -m aqcourt.ingest.measurements

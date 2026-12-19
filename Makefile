@@ -18,3 +18,6 @@ snapshot:
 
 measurements:
 	uv run --env-file .env python -m aqcourt.ingest.measurements
+
+transform:
+	uv run python -m aqcourt.transform.run

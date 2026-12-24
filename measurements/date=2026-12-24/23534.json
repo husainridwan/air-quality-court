@@ -1,0 +1,3722 @@
+{
+  "sensor_id": 23534,
+  "location_id": 8118,
+  "city_id": "delhi",
+  "fetched_at": "2026-12-24T14:16:11.283623+00:00",
+  "params": {
+    "datetime_from": "2026-12-21T14:00:00Z",
+    "datetime_to": "2026-12-24T14:00:00Z",
+    "page_size": 1000
+  },
+  "monitor": {
+    "name": "New Delhi",
+    "kind": "reference",
+    "provider": "AirNow",
+    "licence": "US Public Domain"
+  },
+  "responses": [
+    {
+      "meta": {
+        "name": "openaq-api",
+        "website": "/",
+        "page": 1,
+        "limit": 1000,
+        "found": 71
+      },
+      "results": [
+        {
+          "value": 163.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-21T13:30:00Z",
+              "local": "2026-12-21T19:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-21T14:30:00Z",
+              "local": "2026-12-21T20:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 163.0,
+            "q02": 163.0,
+            "q25": 163.0,
+            "median": 163.0,
+            "q75": 163.0,
+            "q98": 163.0,
+            "max": 163.0,
+            "avg": 163.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-21T13:30:00Z",
+              "local": "2026-12-21T19:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-21T14:30:00Z",
+              "local": "2026-12-21T20:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 208.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-21T14:30:00Z",
+              "local": "2026-12-21T20:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-21T15:30:00Z",
+              "local": "2026-12-21T21:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 208.0,
+            "q02": 208.0,
+            "q25": 208.0,
+            "median": 208.0,
+            "q75": 208.0,
+            "q98": 208.0,
+            "max": 208.0,
+            "avg": 208.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-21T14:30:00Z",
+              "local": "2026-12-21T20:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-21T15:30:00Z",
+              "local": "2026-12-21T21:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 237.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-21T15:30:00Z",
+              "local": "2026-12-21T21:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-21T16:30:00Z",
+              "local": "2026-12-21T22:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 237.0,
+            "q02": 237.0,
+            "q25": 237.0,
+            "median": 237.0,
+            "q75": 237.0,
+            "q98": 237.0,
+            "max": 237.0,
+            "avg": 237.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-21T15:30:00Z",
+              "local": "2026-12-21T21:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-21T16:30:00Z",
+              "local": "2026-12-21T22:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 321.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-21T16:30:00Z",
+              "local": "2026-12-21T22:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-21T17:30:00Z",
+              "local": "2026-12-21T23:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 321.0,
+            "q02": 321.0,
+            "q25": 321.0,
+            "median": 321.0,
+            "q75": 321.0,
+            "q98": 321.0,
+            "max": 321.0,
+            "avg": 321.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-21T16:30:00Z",
+              "local": "2026-12-21T22:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-21T17:30:00Z",
+              "local": "2026-12-21T23:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 272.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-21T17:30:00Z",
+              "local": "2026-12-21T23:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-21T18:30:00Z",
+              "local": "2026-12-22T00:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 272.0,
+            "q02": 272.0,
+            "q25": 272.0,
+            "median": 272.0,
+            "q75": 272.0,
+            "q98": 272.0,
+            "max": 272.0,
+            "avg": 272.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-21T17:30:00Z",
+              "local": "2026-12-21T23:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-21T18:30:00Z",
+              "local": "2026-12-22T00:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 261.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-21T18:30:00Z",
+              "local": "2026-12-22T00:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-21T19:30:00Z",
+              "local": "2026-12-22T01:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 261.0,
+            "q02": 261.0,
+            "q25": 261.0,
+            "median": 261.0,
+            "q75": 261.0,
+            "q98": 261.0,
+            "max": 261.0,
+            "avg": 261.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-21T18:30:00Z",
+              "local": "2026-12-22T00:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-21T19:30:00Z",
+              "local": "2026-12-22T01:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 268.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-21T19:30:00Z",
+              "local": "2026-12-22T01:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-21T20:30:00Z",
+              "local": "2026-12-22T02:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 268.0,
+            "q02": 268.0,
+            "q25": 268.0,
+            "median": 268.0,
+            "q75": 268.0,
+            "q98": 268.0,
+            "max": 268.0,
+            "avg": 268.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-21T19:30:00Z",
+              "local": "2026-12-22T01:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-21T20:30:00Z",
+              "local": "2026-12-22T02:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 278.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-21T20:30:00Z",
+              "local": "2026-12-22T02:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-21T21:30:00Z",
+              "local": "2026-12-22T03:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 278.0,
+            "q02": 278.0,
+            "q25": 278.0,
+            "median": 278.0,
+            "q75": 278.0,
+            "q98": 278.0,
+            "max": 278.0,
+            "avg": 278.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-21T20:30:00Z",
+              "local": "2026-12-22T02:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-21T21:30:00Z",
+              "local": "2026-12-22T03:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 272.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-21T21:30:00Z",
+              "local": "2026-12-22T03:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-21T22:30:00Z",
+              "local": "2026-12-22T04:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 272.0,
+            "q02": 272.0,
+            "q25": 272.0,
+            "median": 272.0,
+            "q75": 272.0,
+            "q98": 272.0,
+            "max": 272.0,
+            "avg": 272.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-21T21:30:00Z",
+              "local": "2026-12-22T03:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-21T22:30:00Z",
+              "local": "2026-12-22T04:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 278.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-21T22:30:00Z",
+              "local": "2026-12-22T04:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-21T23:30:00Z",
+              "local": "2026-12-22T05:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 278.0,
+            "q02": 278.0,
+            "q25": 278.0,
+            "median": 278.0,
+            "q75": 278.0,
+            "q98": 278.0,
+            "max": 278.0,
+            "avg": 278.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-21T22:30:00Z",
+              "local": "2026-12-22T04:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-21T23:30:00Z",
+              "local": "2026-12-22T05:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 261.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-21T23:30:00Z",
+              "local": "2026-12-22T05:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T00:30:00Z",
+              "local": "2026-12-22T06:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 261.0,
+            "q02": 261.0,
+            "q25": 261.0,
+            "median": 261.0,
+            "q75": 261.0,
+            "q98": 261.0,
+            "max": 261.0,
+            "avg": 261.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-21T23:30:00Z",
+              "local": "2026-12-22T05:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T00:30:00Z",
+              "local": "2026-12-22T06:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 271.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-22T00:30:00Z",
+              "local": "2026-12-22T06:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T01:30:00Z",
+              "local": "2026-12-22T07:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 271.0,
+            "q02": 271.0,
+            "q25": 271.0,
+            "median": 271.0,
+            "q75": 271.0,
+            "q98": 271.0,
+            "max": 271.0,
+            "avg": 271.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-22T00:30:00Z",
+              "local": "2026-12-22T06:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T01:30:00Z",
+              "local": "2026-12-22T07:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 257.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-22T01:30:00Z",
+              "local": "2026-12-22T07:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T02:30:00Z",
+              "local": "2026-12-22T08:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 257.0,
+            "q02": 257.0,
+            "q25": 257.0,
+            "median": 257.0,
+            "q75": 257.0,
+            "q98": 257.0,
+            "max": 257.0,
+            "avg": 257.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-22T01:30:00Z",
+              "local": "2026-12-22T07:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T02:30:00Z",
+              "local": "2026-12-22T08:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 248.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-22T02:30:00Z",
+              "local": "2026-12-22T08:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T03:30:00Z",
+              "local": "2026-12-22T09:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 248.0,
+            "q02": 248.0,
+            "q25": 248.0,
+            "median": 248.0,
+            "q75": 248.0,
+            "q98": 248.0,
+            "max": 248.0,
+            "avg": 248.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-22T02:30:00Z",
+              "local": "2026-12-22T08:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T03:30:00Z",
+              "local": "2026-12-22T09:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 233.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-22T03:30:00Z",
+              "local": "2026-12-22T09:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T04:30:00Z",
+              "local": "2026-12-22T10:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 233.0,
+            "q02": 233.0,
+            "q25": 233.0,
+            "median": 233.0,
+            "q75": 233.0,
+            "q98": 233.0,
+            "max": 233.0,
+            "avg": 233.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-22T03:30:00Z",
+              "local": "2026-12-22T09:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T04:30:00Z",
+              "local": "2026-12-22T10:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 187.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-22T04:30:00Z",
+              "local": "2026-12-22T10:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T05:30:00Z",
+              "local": "2026-12-22T11:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 187.0,
+            "q02": 187.0,
+            "q25": 187.0,
+            "median": 187.0,
+            "q75": 187.0,
+            "q98": 187.0,
+            "max": 187.0,
+            "avg": 187.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-22T04:30:00Z",
+              "local": "2026-12-22T10:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T05:30:00Z",
+              "local": "2026-12-22T11:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 171.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-22T05:30:00Z",
+              "local": "2026-12-22T11:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T06:30:00Z",
+              "local": "2026-12-22T12:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 171.0,
+            "q02": 171.0,
+            "q25": 171.0,
+            "median": 171.0,
+            "q75": 171.0,
+            "q98": 171.0,
+            "max": 171.0,
+            "avg": 171.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-22T05:30:00Z",
+              "local": "2026-12-22T11:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T06:30:00Z",
+              "local": "2026-12-22T12:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 120.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-22T06:30:00Z",
+              "local": "2026-12-22T12:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T07:30:00Z",
+              "local": "2026-12-22T13:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 120.0,
+            "q02": 120.0,
+            "q25": 120.0,
+            "median": 120.0,
+            "q75": 120.0,
+            "q98": 120.0,
+            "max": 120.0,
+            "avg": 120.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-22T06:30:00Z",
+              "local": "2026-12-22T12:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T07:30:00Z",
+              "local": "2026-12-22T13:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 101.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-22T07:30:00Z",
+              "local": "2026-12-22T13:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T08:30:00Z",
+              "local": "2026-12-22T14:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 101.0,
+            "q02": 101.0,
+            "q25": 101.0,
+            "median": 101.0,
+            "q75": 101.0,
+            "q98": 101.0,
+            "max": 101.0,
+            "avg": 101.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-22T07:30:00Z",
+              "local": "2026-12-22T13:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T08:30:00Z",
+              "local": "2026-12-22T14:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 107.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-22T08:30:00Z",
+              "local": "2026-12-22T14:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T09:30:00Z",
+              "local": "2026-12-22T15:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 107.0,
+            "q02": 107.0,
+            "q25": 107.0,
+            "median": 107.0,
+            "q75": 107.0,
+            "q98": 107.0,
+            "max": 107.0,
+            "avg": 107.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-22T08:30:00Z",
+              "local": "2026-12-22T14:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T09:30:00Z",
+              "local": "2026-12-22T15:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 108.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-22T09:30:00Z",
+              "local": "2026-12-22T15:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T10:30:00Z",
+              "local": "2026-12-22T16:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 108.0,
+            "q02": 108.0,
+            "q25": 108.0,
+            "median": 108.0,
+            "q75": 108.0,
+            "q98": 108.0,
+            "max": 108.0,
+            "avg": 108.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-22T09:30:00Z",
+              "local": "2026-12-22T15:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T10:30:00Z",
+              "local": "2026-12-22T16:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 108.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-22T10:30:00Z",
+              "local": "2026-12-22T16:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T11:30:00Z",
+              "local": "2026-12-22T17:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 108.0,
+            "q02": 108.0,
+            "q25": 108.0,
+            "median": 108.0,
+            "q75": 108.0,
+            "q98": 108.0,
+            "max": 108.0,
+            "avg": 108.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-22T10:30:00Z",
+              "local": "2026-12-22T16:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T11:30:00Z",
+              "local": "2026-12-22T17:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 133.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-22T12:30:00Z",
+              "local": "2026-12-22T18:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T13:30:00Z",
+              "local": "2026-12-22T19:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 133.0,
+            "q02": 133.0,
+            "q25": 133.0,
+            "median": 133.0,
+            "q75": 133.0,
+            "q98": 133.0,
+            "max": 133.0,
+            "avg": 133.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-22T12:30:00Z",
+              "local": "2026-12-22T18:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T13:30:00Z",
+              "local": "2026-12-22T19:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 248.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-22T13:30:00Z",
+              "local": "2026-12-22T19:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T14:30:00Z",
+              "local": "2026-12-22T20:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 248.0,
+            "q02": 248.0,
+            "q25": 248.0,
+            "median": 248.0,
+            "q75": 248.0,
+            "q98": 248.0,
+            "max": 248.0,
+            "avg": 248.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-22T13:30:00Z",
+              "local": "2026-12-22T19:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T14:30:00Z",
+              "local": "2026-12-22T20:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 232.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-22T14:30:00Z",
+              "local": "2026-12-22T20:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T15:30:00Z",
+              "local": "2026-12-22T21:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 232.0,
+            "q02": 232.0,
+            "q25": 232.0,
+            "median": 232.0,
+            "q75": 232.0,
+            "q98": 232.0,
+            "max": 232.0,
+            "avg": 232.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-22T14:30:00Z",
+              "local": "2026-12-22T20:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T15:30:00Z",
+              "local": "2026-12-22T21:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 268.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-22T15:30:00Z",
+              "local": "2026-12-22T21:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T16:30:00Z",
+              "local": "2026-12-22T22:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 268.0,
+            "q02": 268.0,
+            "q25": 268.0,
+            "median": 268.0,
+            "q75": 268.0,
+            "q98": 268.0,
+            "max": 268.0,
+            "avg": 268.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-22T15:30:00Z",
+              "local": "2026-12-22T21:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T16:30:00Z",
+              "local": "2026-12-22T22:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 253.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-22T16:30:00Z",
+              "local": "2026-12-22T22:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T17:30:00Z",
+              "local": "2026-12-22T23:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 253.0,
+            "q02": 253.0,
+            "q25": 253.0,
+            "median": 253.0,
+            "q75": 253.0,
+            "q98": 253.0,
+            "max": 253.0,
+            "avg": 253.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-22T16:30:00Z",
+              "local": "2026-12-22T22:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T17:30:00Z",
+              "local": "2026-12-22T23:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 244.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-22T17:30:00Z",
+              "local": "2026-12-22T23:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T18:30:00Z",
+              "local": "2026-12-23T00:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 244.0,
+            "q02": 244.0,
+            "q25": 244.0,
+            "median": 244.0,
+            "q75": 244.0,
+            "q98": 244.0,
+            "max": 244.0,
+            "avg": 244.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-22T17:30:00Z",
+              "local": "2026-12-22T23:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T18:30:00Z",
+              "local": "2026-12-23T00:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 238.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-22T18:30:00Z",
+              "local": "2026-12-23T00:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T19:30:00Z",
+              "local": "2026-12-23T01:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 238.0,
+            "q02": 238.0,
+            "q25": 238.0,
+            "median": 238.0,
+            "q75": 238.0,
+            "q98": 238.0,
+            "max": 238.0,
+            "avg": 238.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-22T18:30:00Z",
+              "local": "2026-12-23T00:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T19:30:00Z",
+              "local": "2026-12-23T01:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 237.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-22T19:30:00Z",
+              "local": "2026-12-23T01:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T20:30:00Z",
+              "local": "2026-12-23T02:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 237.0,
+            "q02": 237.0,
+            "q25": 237.0,
+            "median": 237.0,
+            "q75": 237.0,
+            "q98": 237.0,
+            "max": 237.0,
+            "avg": 237.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-22T19:30:00Z",
+              "local": "2026-12-23T01:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T20:30:00Z",
+              "local": "2026-12-23T02:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 235.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-22T20:30:00Z",
+              "local": "2026-12-23T02:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T21:30:00Z",
+              "local": "2026-12-23T03:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 235.0,
+            "q02": 235.0,
+            "q25": 235.0,
+            "median": 235.0,
+            "q75": 235.0,
+            "q98": 235.0,
+            "max": 235.0,
+            "avg": 235.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-22T20:30:00Z",
+              "local": "2026-12-23T02:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T21:30:00Z",
+              "local": "2026-12-23T03:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 224.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-22T21:30:00Z",
+              "local": "2026-12-23T03:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T22:30:00Z",
+              "local": "2026-12-23T04:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 224.0,
+            "q02": 224.0,
+            "q25": 224.0,
+            "median": 224.0,
+            "q75": 224.0,
+            "q98": 224.0,
+            "max": 224.0,
+            "avg": 224.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-22T21:30:00Z",
+              "local": "2026-12-23T03:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T22:30:00Z",
+              "local": "2026-12-23T04:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 219.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-22T22:30:00Z",
+              "local": "2026-12-23T04:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T23:30:00Z",
+              "local": "2026-12-23T05:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 219.0,
+            "q02": 219.0,
+            "q25": 219.0,
+            "median": 219.0,
+            "q75": 219.0,
+            "q98": 219.0,
+            "max": 219.0,
+            "avg": 219.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-22T22:30:00Z",
+              "local": "2026-12-23T04:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-22T23:30:00Z",
+              "local": "2026-12-23T05:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 211.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-22T23:30:00Z",
+              "local": "2026-12-23T05:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T00:30:00Z",
+              "local": "2026-12-23T06:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 211.0,
+            "q02": 211.0,
+            "q25": 211.0,
+            "median": 211.0,
+            "q75": 211.0,
+            "q98": 211.0,
+            "max": 211.0,
+            "avg": 211.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-22T23:30:00Z",
+              "local": "2026-12-23T05:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T00:30:00Z",
+              "local": "2026-12-23T06:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 222.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-23T00:30:00Z",
+              "local": "2026-12-23T06:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T01:30:00Z",
+              "local": "2026-12-23T07:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 222.0,
+            "q02": 222.0,
+            "q25": 222.0,
+            "median": 222.0,
+            "q75": 222.0,
+            "q98": 222.0,
+            "max": 222.0,
+            "avg": 222.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-23T00:30:00Z",
+              "local": "2026-12-23T06:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T01:30:00Z",
+              "local": "2026-12-23T07:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 236.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-23T01:30:00Z",
+              "local": "2026-12-23T07:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T02:30:00Z",
+              "local": "2026-12-23T08:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 236.0,
+            "q02": 236.0,
+            "q25": 236.0,
+            "median": 236.0,
+            "q75": 236.0,
+            "q98": 236.0,
+            "max": 236.0,
+            "avg": 236.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-23T01:30:00Z",
+              "local": "2026-12-23T07:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T02:30:00Z",
+              "local": "2026-12-23T08:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 237.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-23T02:30:00Z",
+              "local": "2026-12-23T08:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T03:30:00Z",
+              "local": "2026-12-23T09:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 237.0,
+            "q02": 237.0,
+            "q25": 237.0,
+            "median": 237.0,
+            "q75": 237.0,
+            "q98": 237.0,
+            "max": 237.0,
+            "avg": 237.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-23T02:30:00Z",
+              "local": "2026-12-23T08:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T03:30:00Z",
+              "local": "2026-12-23T09:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 290.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-23T03:30:00Z",
+              "local": "2026-12-23T09:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T04:30:00Z",
+              "local": "2026-12-23T10:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 290.0,
+            "q02": 290.0,
+            "q25": 290.0,
+            "median": 290.0,
+            "q75": 290.0,
+            "q98": 290.0,
+            "max": 290.0,
+            "avg": 290.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-23T03:30:00Z",
+              "local": "2026-12-23T09:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T04:30:00Z",
+              "local": "2026-12-23T10:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 336.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-23T04:30:00Z",
+              "local": "2026-12-23T10:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T05:30:00Z",
+              "local": "2026-12-23T11:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 336.0,
+            "q02": 336.0,
+            "q25": 336.0,
+            "median": 336.0,
+            "q75": 336.0,
+            "q98": 336.0,
+            "max": 336.0,
+            "avg": 336.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-23T04:30:00Z",
+              "local": "2026-12-23T10:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T05:30:00Z",
+              "local": "2026-12-23T11:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 280.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-23T05:30:00Z",
+              "local": "2026-12-23T11:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T06:30:00Z",
+              "local": "2026-12-23T12:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 280.0,
+            "q02": 280.0,
+            "q25": 280.0,
+            "median": 280.0,
+            "q75": 280.0,
+            "q98": 280.0,
+            "max": 280.0,
+            "avg": 280.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-23T05:30:00Z",
+              "local": "2026-12-23T11:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T06:30:00Z",
+              "local": "2026-12-23T12:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 271.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-23T06:30:00Z",
+              "local": "2026-12-23T12:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T07:30:00Z",
+              "local": "2026-12-23T13:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 271.0,
+            "q02": 271.0,
+            "q25": 271.0,
+            "median": 271.0,
+            "q75": 271.0,
+            "q98": 271.0,
+            "max": 271.0,
+            "avg": 271.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-23T06:30:00Z",
+              "local": "2026-12-23T12:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T07:30:00Z",
+              "local": "2026-12-23T13:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 201.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-23T07:30:00Z",
+              "local": "2026-12-23T13:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T08:30:00Z",
+              "local": "2026-12-23T14:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 201.0,
+            "q02": 201.0,
+            "q25": 201.0,
+            "median": 201.0,
+            "q75": 201.0,
+            "q98": 201.0,
+            "max": 201.0,
+            "avg": 201.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-23T07:30:00Z",
+              "local": "2026-12-23T13:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T08:30:00Z",
+              "local": "2026-12-23T14:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 161.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-23T08:30:00Z",
+              "local": "2026-12-23T14:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T09:30:00Z",
+              "local": "2026-12-23T15:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 161.0,
+            "q02": 161.0,
+            "q25": 161.0,
+            "median": 161.0,
+            "q75": 161.0,
+            "q98": 161.0,
+            "max": 161.0,
+            "avg": 161.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-23T08:30:00Z",
+              "local": "2026-12-23T14:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T09:30:00Z",
+              "local": "2026-12-23T15:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 420.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-23T09:30:00Z",
+              "local": "2026-12-23T15:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T10:30:00Z",
+              "local": "2026-12-23T16:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 420.0,
+            "q02": 420.0,
+            "q25": 420.0,
+            "median": 420.0,
+            "q75": 420.0,
+            "q98": 420.0,
+            "max": 420.0,
+            "avg": 420.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-23T09:30:00Z",
+              "local": "2026-12-23T15:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T10:30:00Z",
+              "local": "2026-12-23T16:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 442.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-23T10:30:00Z",
+              "local": "2026-12-23T16:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T11:30:00Z",
+              "local": "2026-12-23T17:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 442.0,
+            "q02": 442.0,
+            "q25": 442.0,
+            "median": 442.0,
+            "q75": 442.0,
+            "q98": 442.0,
+            "max": 442.0,
+            "avg": 442.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-23T10:30:00Z",
+              "local": "2026-12-23T16:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T11:30:00Z",
+              "local": "2026-12-23T17:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 423.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-23T11:30:00Z",
+              "local": "2026-12-23T17:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T12:30:00Z",
+              "local": "2026-12-23T18:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 423.0,
+            "q02": 423.0,
+            "q25": 423.0,
+            "median": 423.0,
+            "q75": 423.0,
+            "q98": 423.0,
+            "max": 423.0,
+            "avg": 423.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-23T11:30:00Z",
+              "local": "2026-12-23T17:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T12:30:00Z",
+              "local": "2026-12-23T18:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 352.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-23T12:30:00Z",
+              "local": "2026-12-23T18:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T13:30:00Z",
+              "local": "2026-12-23T19:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 352.0,
+            "q02": 352.0,
+            "q25": 352.0,
+            "median": 352.0,
+            "q75": 352.0,
+            "q98": 352.0,
+            "max": 352.0,
+            "avg": 352.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-23T12:30:00Z",
+              "local": "2026-12-23T18:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T13:30:00Z",
+              "local": "2026-12-23T19:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 348.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-23T13:30:00Z",
+              "local": "2026-12-23T19:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T14:30:00Z",
+              "local": "2026-12-23T20:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 348.0,
+            "q02": 348.0,
+            "q25": 348.0,
+            "median": 348.0,
+            "q75": 348.0,
+            "q98": 348.0,
+            "max": 348.0,
+            "avg": 348.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-23T13:30:00Z",
+              "local": "2026-12-23T19:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T14:30:00Z",
+              "local": "2026-12-23T20:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 392.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-23T14:30:00Z",
+              "local": "2026-12-23T20:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T15:30:00Z",
+              "local": "2026-12-23T21:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 392.0,
+            "q02": 392.0,
+            "q25": 392.0,
+            "median": 392.0,
+            "q75": 392.0,
+            "q98": 392.0,
+            "max": 392.0,
+            "avg": 392.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-23T14:30:00Z",
+              "local": "2026-12-23T20:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T15:30:00Z",
+              "local": "2026-12-23T21:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 383.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-23T15:30:00Z",
+              "local": "2026-12-23T21:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T16:30:00Z",
+              "local": "2026-12-23T22:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 383.0,
+            "q02": 383.0,
+            "q25": 383.0,
+            "median": 383.0,
+            "q75": 383.0,
+            "q98": 383.0,
+            "max": 383.0,
+            "avg": 383.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-23T15:30:00Z",
+              "local": "2026-12-23T21:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T16:30:00Z",
+              "local": "2026-12-23T22:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 388.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-23T16:30:00Z",
+              "local": "2026-12-23T22:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T17:30:00Z",
+              "local": "2026-12-23T23:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 388.0,
+            "q02": 388.0,
+            "q25": 388.0,
+            "median": 388.0,
+            "q75": 388.0,
+            "q98": 388.0,
+            "max": 388.0,
+            "avg": 388.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-23T16:30:00Z",
+              "local": "2026-12-23T22:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T17:30:00Z",
+              "local": "2026-12-23T23:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 381.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-23T17:30:00Z",
+              "local": "2026-12-23T23:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T18:30:00Z",
+              "local": "2026-12-24T00:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 381.0,
+            "q02": 381.0,
+            "q25": 381.0,
+            "median": 381.0,
+            "q75": 381.0,
+            "q98": 381.0,
+            "max": 381.0,
+            "avg": 381.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-23T17:30:00Z",
+              "local": "2026-12-23T23:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T18:30:00Z",
+              "local": "2026-12-24T00:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 349.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-23T18:30:00Z",
+              "local": "2026-12-24T00:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T19:30:00Z",
+              "local": "2026-12-24T01:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 349.0,
+            "q02": 349.0,
+            "q25": 349.0,
+            "median": 349.0,
+            "q75": 349.0,
+            "q98": 349.0,
+            "max": 349.0,
+            "avg": 349.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-23T18:30:00Z",
+              "local": "2026-12-24T00:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T19:30:00Z",
+              "local": "2026-12-24T01:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 337.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-23T19:30:00Z",
+              "local": "2026-12-24T01:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T20:30:00Z",
+              "local": "2026-12-24T02:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 337.0,
+            "q02": 337.0,
+            "q25": 337.0,
+            "median": 337.0,
+            "q75": 337.0,
+            "q98": 337.0,
+            "max": 337.0,
+            "avg": 337.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-23T19:30:00Z",
+              "local": "2026-12-24T01:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T20:30:00Z",
+              "local": "2026-12-24T02:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 325.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-23T20:30:00Z",
+              "local": "2026-12-24T02:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T21:30:00Z",
+              "local": "2026-12-24T03:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 325.0,
+            "q02": 325.0,
+            "q25": 325.0,
+            "median": 325.0,
+            "q75": 325.0,
+            "q98": 325.0,
+            "max": 325.0,
+            "avg": 325.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-23T20:30:00Z",
+              "local": "2026-12-24T02:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T21:30:00Z",
+              "local": "2026-12-24T03:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 329.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-23T21:30:00Z",
+              "local": "2026-12-24T03:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T22:30:00Z",
+              "local": "2026-12-24T04:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 329.0,
+            "q02": 329.0,
+            "q25": 329.0,
+            "median": 329.0,
+            "q75": 329.0,
+            "q98": 329.0,
+            "max": 329.0,
+            "avg": 329.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-23T21:30:00Z",
+              "local": "2026-12-24T03:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T22:30:00Z",
+              "local": "2026-12-24T04:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 319.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-23T22:30:00Z",
+              "local": "2026-12-24T04:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T23:30:00Z",
+              "local": "2026-12-24T05:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 319.0,
+            "q02": 319.0,
+            "q25": 319.0,
+            "median": 319.0,
+            "q75": 319.0,
+            "q98": 319.0,
+            "max": 319.0,
+            "avg": 319.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-23T22:30:00Z",
+              "local": "2026-12-24T04:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-23T23:30:00Z",
+              "local": "2026-12-24T05:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 312.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-23T23:30:00Z",
+              "local": "2026-12-24T05:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T00:30:00Z",
+              "local": "2026-12-24T06:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 312.0,
+            "q02": 312.0,
+            "q25": 312.0,
+            "median": 312.0,
+            "q75": 312.0,
+            "q98": 312.0,
+            "max": 312.0,
+            "avg": 312.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-23T23:30:00Z",
+              "local": "2026-12-24T05:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T00:30:00Z",
+              "local": "2026-12-24T06:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 330.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-24T00:30:00Z",
+              "local": "2026-12-24T06:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T01:30:00Z",
+              "local": "2026-12-24T07:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 330.0,
+            "q02": 330.0,
+            "q25": 330.0,
+            "median": 330.0,
+            "q75": 330.0,
+            "q98": 330.0,
+            "max": 330.0,
+            "avg": 330.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-24T00:30:00Z",
+              "local": "2026-12-24T06:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T01:30:00Z",
+              "local": "2026-12-24T07:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 373.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-24T01:30:00Z",
+              "local": "2026-12-24T07:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T02:30:00Z",
+              "local": "2026-12-24T08:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 373.0,
+            "q02": 373.0,
+            "q25": 373.0,
+            "median": 373.0,
+            "q75": 373.0,
+            "q98": 373.0,
+            "max": 373.0,
+            "avg": 373.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-24T01:30:00Z",
+              "local": "2026-12-24T07:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T02:30:00Z",
+              "local": "2026-12-24T08:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 346.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-24T02:30:00Z",
+              "local": "2026-12-24T08:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T03:30:00Z",
+              "local": "2026-12-24T09:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 346.0,
+            "q02": 346.0,
+            "q25": 346.0,
+            "median": 346.0,
+            "q75": 346.0,
+            "q98": 346.0,
+            "max": 346.0,
+            "avg": 346.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-24T02:30:00Z",
+              "local": "2026-12-24T08:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T03:30:00Z",
+              "local": "2026-12-24T09:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 295.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-24T03:30:00Z",
+              "local": "2026-12-24T09:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T04:30:00Z",
+              "local": "2026-12-24T10:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 295.0,
+            "q02": 295.0,
+            "q25": 295.0,
+            "median": 295.0,
+            "q75": 295.0,
+            "q98": 295.0,
+            "max": 295.0,
+            "avg": 295.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-24T03:30:00Z",
+              "local": "2026-12-24T09:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T04:30:00Z",
+              "local": "2026-12-24T10:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 319.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-24T04:30:00Z",
+              "local": "2026-12-24T10:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T05:30:00Z",
+              "local": "2026-12-24T11:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 319.0,
+            "q02": 319.0,
+            "q25": 319.0,
+            "median": 319.0,
+            "q75": 319.0,
+            "q98": 319.0,
+            "max": 319.0,
+            "avg": 319.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-24T04:30:00Z",
+              "local": "2026-12-24T10:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T05:30:00Z",
+              "local": "2026-12-24T11:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 327.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-24T05:30:00Z",
+              "local": "2026-12-24T11:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T06:30:00Z",
+              "local": "2026-12-24T12:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 327.0,
+            "q02": 327.0,
+            "q25": 327.0,
+            "median": 327.0,
+            "q75": 327.0,
+            "q98": 327.0,
+            "max": 327.0,
+            "avg": 327.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-24T05:30:00Z",
+              "local": "2026-12-24T11:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T06:30:00Z",
+              "local": "2026-12-24T12:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 248.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-24T06:30:00Z",
+              "local": "2026-12-24T12:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T07:30:00Z",
+              "local": "2026-12-24T13:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 248.0,
+            "q02": 248.0,
+            "q25": 248.0,
+            "median": 248.0,
+            "q75": 248.0,
+            "q98": 248.0,
+            "max": 248.0,
+            "avg": 248.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-24T06:30:00Z",
+              "local": "2026-12-24T12:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T07:30:00Z",
+              "local": "2026-12-24T13:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 133.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-24T07:30:00Z",
+              "local": "2026-12-24T13:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T08:30:00Z",
+              "local": "2026-12-24T14:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 133.0,
+            "q02": 133.0,
+            "q25": 133.0,
+            "median": 133.0,
+            "q75": 133.0,
+            "q98": 133.0,
+            "max": 133.0,
+            "avg": 133.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-24T07:30:00Z",
+              "local": "2026-12-24T13:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T08:30:00Z",
+              "local": "2026-12-24T14:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 142.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-24T08:30:00Z",
+              "local": "2026-12-24T14:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T09:30:00Z",
+              "local": "2026-12-24T15:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 142.0,
+            "q02": 142.0,
+            "q25": 142.0,
+            "median": 142.0,
+            "q75": 142.0,
+            "q98": 142.0,
+            "max": 142.0,
+            "avg": 142.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-24T08:30:00Z",
+              "local": "2026-12-24T14:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T09:30:00Z",
+              "local": "2026-12-24T15:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 114.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-24T09:30:00Z",
+              "local": "2026-12-24T15:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T10:30:00Z",
+              "local": "2026-12-24T16:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 114.0,
+            "q02": 114.0,
+            "q25": 114.0,
+            "median": 114.0,
+            "q75": 114.0,
+            "q98": 114.0,
+            "max": 114.0,
+            "avg": 114.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-24T09:30:00Z",
+              "local": "2026-12-24T15:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T10:30:00Z",
+              "local": "2026-12-24T16:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 151.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-24T10:30:00Z",
+              "local": "2026-12-24T16:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T11:30:00Z",
+              "local": "2026-12-24T17:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 151.0,
+            "q02": 151.0,
+            "q25": 151.0,
+            "median": 151.0,
+            "q75": 151.0,
+            "q98": 151.0,
+            "max": 151.0,
+            "avg": 151.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-24T10:30:00Z",
+              "local": "2026-12-24T16:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T11:30:00Z",
+              "local": "2026-12-24T17:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 162.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-24T11:30:00Z",
+              "local": "2026-12-24T17:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T12:30:00Z",
+              "local": "2026-12-24T18:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 162.0,
+            "q02": 162.0,
+            "q25": 162.0,
+            "median": 162.0,
+            "q75": 162.0,
+            "q98": 162.0,
+            "max": 162.0,
+            "avg": 162.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-24T11:30:00Z",
+              "local": "2026-12-24T17:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T12:30:00Z",
+              "local": "2026-12-24T18:00:00+05:30"
+            }
+          }
+        },
+        {
+          "value": 168.0,
+          "flagInfo": {
+            "hasFlags": false
+          },
+          "parameter": {
+            "id": 2,
+            "name": "pm25",
+            "units": "µg/m³",
+            "displayName": null
+          },
+          "period": {
+            "label": "1hour",
+            "interval": "01:00:00",
+            "datetimeFrom": {
+              "utc": "2026-12-24T12:30:00Z",
+              "local": "2026-12-24T18:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T13:30:00Z",
+              "local": "2026-12-24T19:00:00+05:30"
+            }
+          },
+          "coordinates": null,
+          "summary": {
+            "min": 168.0,
+            "q02": 168.0,
+            "q25": 168.0,
+            "median": 168.0,
+            "q75": 168.0,
+            "q98": 168.0,
+            "max": 168.0,
+            "avg": 168.0,
+            "sd": null
+          },
+          "coverage": {
+            "expectedCount": 1,
+            "expectedInterval": "01:00:00",
+            "observedCount": 1,
+            "observedInterval": "01:00:00",
+            "percentComplete": 100.0,
+            "percentCoverage": 100.0,
+            "datetimeFrom": {
+              "utc": "2026-12-24T12:30:00Z",
+              "local": "2026-12-24T18:00:00+05:30"
+            },
+            "datetimeTo": {
+              "utc": "2026-12-24T13:30:00Z",
+              "local": "2026-12-24T19:00:00+05:30"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

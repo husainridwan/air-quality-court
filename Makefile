@@ -1,4 +1,4 @@
-.PHONY: setup test lint format
+.PHONY: setup test lint format snapshot measurements transform
 
 setup:
 	uv sync

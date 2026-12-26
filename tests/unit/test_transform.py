@@ -1,8 +1,12 @@
 import json
 from datetime import datetime, timedelta
+from pathlib import Path
 
 import pytest
 
+from aqcourt.quality.contracts import ContractError
+from aqcourt.quality.gate import load_rules
+from aqcourt.score.scores import load_scoring
 from aqcourt.transform import pairs, run, staging
 from aqcourt.transform.common import connect
 
@@ -27,6 +31,7 @@ def forecast_file(city, fetched_at, start_hour, values, cell=(0.0, 0.0)):
         "response": {
             "latitude": cell[0],
             "longitude": cell[1],
+            "hourly_units": {"pm2_5": "\u03bcg/m\u00b3"},
             "hourly": {"time": times, "pm2_5": values},
         },
     }
@@ -36,6 +41,7 @@ def reading(start, end, value):
     """One OpenAQ hourly row, in the documented shape."""
     return {
         "value": value,
+        "parameter": {"name": "pm25", "units": "\u00b5g/m\u00b3"},
         "period": {"datetimeFrom": {"utc": start}, "datetimeTo": {"utc": end}},
     }
 
@@ -56,13 +62,17 @@ def measurement_file(sensor, fetched_at, *pages, city="delhi"):
     }
 
 
+def with_status(con, source, target, status="trusted"):
+    """Copy a staged measurements table and add the quality status the gate would have given it."""
+    con.execute(
+        f"COPY (SELECT *, '{status}' AS status FROM read_parquet('{source}')) TO '{target}' (FORMAT PARQUET)"
+    )
+
+
 def rows(con, path, columns="*", order=""):
     return con.execute(
         f"SELECT {columns} FROM read_parquet('{path}') {order}"
     ).fetchall()
-
-
-# ---------- forecast staging ----------
 
 
 def test_forecast_becomes_one_row_per_hour_in_utc(tmp_path):
@@ -138,9 +148,6 @@ def test_a_forecast_file_that_would_parse_to_nothing_is_named_and_stops_the_run(
     )
     with pytest.raises(ValueError, match="bad.json"):
         staging.stage_forecast(connect(), raw, tmp_path / "f.parquet")
-
-
-# ---------- measurement staging ----------
 
 
 def test_pages_are_flattened_and_times_are_utc(tmp_path):
@@ -241,12 +248,48 @@ def test_a_measurement_file_without_responses_is_named_and_stops_the_run(tmp_pat
         staging.stage_measurements(connect(), raw, tmp_path / "m.parquet")
 
 
-# ---------- pairs ----------
+def test_a_text_value_is_kept_as_text_and_does_not_crash_staging(tmp_path):
+    raw = tmp_path / "raw"
+    page = [
+        reading("2026-12-15T09:00:00Z", "2026-12-15T10:00:00Z", "n/a"),
+        reading("2026-12-15T10:00:00Z", "2026-12-15T11:00:00Z", 6.0),
+    ]
+    write_raw(
+        raw, "2026-12-15", "7", measurement_file(7, "2026-12-15T12:00:00+00:00", page)
+    )
+    out = tmp_path / "m.parquet"
+    assert staging.stage_measurements(connect(), raw, out)["rows"] == 2
+    got = rows(connect(), out, "value, value_text", "ORDER BY observed_at")
+    assert got == [(None, "n/a"), (6.0, "6.0")]
+
+
+def test_identical_copies_inside_one_fetch_collapse_but_conflicting_ones_both_stay(
+    tmp_path,
+):
+    raw = tmp_path / "raw"
+    same = reading("2026-12-15T09:00:00Z", "2026-12-15T10:00:00Z", 5.0)
+    clash = reading("2026-12-15T10:00:00Z", "2026-12-15T11:00:00Z", 5.0)
+    other = reading("2026-12-15T10:00:00Z", "2026-12-15T11:00:00Z", 9.0)
+    page = [same, same, clash, other]
+    write_raw(
+        raw, "2026-12-15", "7", measurement_file(7, "2026-12-15T12:00:00+00:00", page)
+    )
+    out = tmp_path / "m.parquet"
+    staging.stage_measurements(connect(), raw, out)
+    got = rows(connect(), out, "observed_at, value", "ORDER BY observed_at, value")
+    assert got == [
+        (datetime(2026, 12, 15, 9), 5.0),
+        (datetime(2026, 12, 15, 10), 5.0),
+        (datetime(2026, 12, 15, 10), 9.0),
+    ]
+
 
 MONITOR = {"sensor_id": 7, "lat": 0.0, "lon": 1.0}
 
 
-def make_pairs(tmp_path, forecasts, readings_, monitors=(MONITOR,), city="delhi"):
+def make_pairs(
+    tmp_path, forecasts, readings_, monitors=(MONITOR,), city="delhi", status="trusted"
+):
     """Stage the given forecast files and readings, then pair them. Return the pair rows as dicts."""
     raw = tmp_path / "raw"
     for number, data in enumerate(forecasts):
@@ -261,8 +304,9 @@ def make_pairs(tmp_path, forecasts, readings_, monitors=(MONITOR,), city="delhi"
     staging.stage_forecast(con, raw / "forecast", tmp_path / "f.parquet")
     staging.stage_measurements(con, raw / "measurements", tmp_path / "m.parquet")
     out = tmp_path / "pairs.parquet"
+    with_status(con, tmp_path / "m.parquet", tmp_path / "clean.parquet", status)
     pairs.build_pairs(
-        con, tmp_path / "f.parquet", tmp_path / "m.parquet", list(monitors), out
+        con, tmp_path / "f.parquet", tmp_path / "clean.parquet", list(monitors), out
     )
     cursor = con.execute(
         f"SELECT * FROM read_parquet('{out}') ORDER BY observed_at, fetched_at"
@@ -379,14 +423,26 @@ def test_only_the_forecast_for_the_readings_own_city_is_used(tmp_path):
     con = connect()
     staging.stage_forecast(con, raw / "forecast", tmp_path / "f.parquet")
     staging.stage_measurements(con, raw / "measurements", tmp_path / "m.parquet")
+    with_status(con, tmp_path / "m.parquet", tmp_path / "clean.parquet")
     count = pairs.build_pairs(
         con,
         tmp_path / "f.parquet",
-        tmp_path / "m.parquet",
+        tmp_path / "clean.parquet",
         [MONITOR],
         tmp_path / "p.parquet",
     )
     assert count == 0
+
+
+def test_the_reading_status_travels_with_the_pair(tmp_path):
+    forecast = forecast_file("delhi", EARLY, "2026-12-15T10:00", [4.0, 6.0])
+    result = make_pairs(
+        tmp_path,
+        [forecast],
+        [reading("2026-12-15T10:00:00Z", "2026-12-15T11:00:00Z", 8.0)],
+        status="suspect",
+    )
+    assert [row["reading_status"] for row in result] == ["suspect"]
 
 
 def test_distance_to_the_forecast_grid_cell_is_measured_in_km(tmp_path):
@@ -402,11 +458,13 @@ def test_distance_to_the_forecast_grid_cell_is_measured_in_km(tmp_path):
     assert result[0]["distance_km"] == pytest.approx(111.19, abs=0.2)
 
 
-# ---------- the whole run ----------
+ROOT = Path(__file__).parents[2]
+CONTRACTS = ROOT / "contracts"
+RULES = load_rules(ROOT / "config" / "quality_rules.yml")
+SCORING = load_scoring(ROOT / "config" / "scoring.yml")
 
 
-def test_running_the_whole_transform_twice_gives_the_same_tables(tmp_path):
-    raw, staged = tmp_path / "raw", tmp_path / "staging"
+def write_good_day(raw):
     forecast = forecast_file("delhi", EARLY, "2026-12-15T10:00", [4.0, 6.0, 9.0])
     write_raw(raw / "forecast", "2026-12-15", "delhi", forecast)
     page = [reading("2026-12-15T10:00:00Z", "2026-12-15T11:00:00Z", 8.0)]
@@ -417,17 +475,39 @@ def test_running_the_whole_transform_twice_gives_the_same_tables(tmp_path):
         measurement_file(7, "2026-12-15T23:00:00+00:00", page),
     )
 
-    first = run.run(raw, staged, [MONITOR])
-    before = {
-        name: rows(connect(), staged / name, order="ORDER BY ALL")
-        for name in ("forecast.parquet", "measurements.parquet", "pairs.parquet")
-    }
-    second = run.run(raw, staged, [MONITOR])
-    after = {
-        name: rows(connect(), staged / name, order="ORDER BY ALL") for name in before
-    }
+
+def test_running_the_whole_pipeline_twice_gives_the_same_tables(tmp_path):
+    raw, data = tmp_path / "raw", tmp_path / "data"
+    write_good_day(raw)
+    names = (
+        "staging/forecast.parquet",
+        "staging/measurements.parquet",
+        "clean/measurements.parquet",
+        "clean/qc_result.parquet",
+        "quarantine/measurements.parquet",
+        "clean/pairs.parquet",
+        "scored/score_by_city.parquet",
+        "scored/score_by_kind.parquet",
+    )
+
+    first = run.run(raw, data, [MONITOR], CONTRACTS, RULES, SCORING)
+    before = {n: rows(connect(), data / n, order="ORDER BY ALL") for n in names}
+    second = run.run(raw, data, [MONITOR], CONTRACTS, RULES, SCORING)
+    after = {n: rows(connect(), data / n, order="ORDER BY ALL") for n in names}
 
     assert first == second
     assert before == after
     assert first["pairs"] == 1
-    assert not list(staged.glob("*.tmp"))
+    assert first["quality"]["trusted"] == 1
+    assert not list(data.rglob("*.tmp"))
+
+
+def test_a_contract_break_stops_the_run_before_anything_is_written(tmp_path):
+    raw, data = tmp_path / "raw", tmp_path / "data"
+    write_good_day(raw)
+    broken = forecast_file("oslo", EARLY, "2026-12-15T10:00", [1.0])
+    del broken["response"]["hourly"]
+    write_raw(raw / "forecast", "2026-12-15", "oslo", broken)
+    with pytest.raises(ContractError, match="oslo.json"):
+        run.run(raw, data, [MONITOR], CONTRACTS, RULES, SCORING)
+    assert not data.exists()

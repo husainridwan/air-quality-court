@@ -1,0 +1,3 @@
+# How forecasts are scored. Change a number here and rerun `make transform`.
+lead_bucket_hours: 24     # a pair 30 h before its reading falls in bucket 1 (24 to 48 h)
+min_readings: 30          # fewer readings than this in a group: shown, but marked not enough

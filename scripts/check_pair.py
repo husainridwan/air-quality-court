@@ -43,7 +43,7 @@ def main(argv: list[str] | None = None) -> int:
             """
             SELECT city_id, observed_at, observed_to, fetched_at, lead_hours,
                    observed_value, forecast_value, error
-            FROM 'data/staging/pairs.parquet'
+            FROM 'data/clean/pairs.parquet'
             WHERE sensor_id = ? AND observed_at = ?
             ORDER BY fetched_at
             LIMIT 1

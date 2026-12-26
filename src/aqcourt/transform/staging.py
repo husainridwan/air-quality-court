@@ -20,7 +20,7 @@ MEASUREMENT_COLUMNS = """{
     'fetched_at': 'VARCHAR',
     'monitor': 'STRUCT(kind VARCHAR, provider VARCHAR, licence VARCHAR)',
     'responses': 'STRUCT(results STRUCT(
-                     value DOUBLE,
+                     value VARCHAR,
                      period STRUCT(datetimeFrom STRUCT(utc VARCHAR),
                                    datetimeTo STRUCT(utc VARCHAR))
                    )[])[]'
@@ -125,7 +125,8 @@ def stage_measurements(
                 monitor.provider AS provider,
                 monitor.licence AS licence,
                 CAST(fetched_at AS TIMESTAMPTZ)::TIMESTAMP AS fetched_at,
-                reading.value AS value,
+                reading.value AS value_text,
+                TRY_CAST(reading.value AS DOUBLE) AS value,
                 CAST(reading.period.datetimeFrom.utc AS TIMESTAMPTZ)::TIMESTAMP
                     AS observed_at,
                 CAST(reading.period.datetimeTo.utc AS TIMESTAMPTZ)::TIMESTAMP
@@ -135,9 +136,8 @@ def stage_measurements(
                 UNNEST(page.results) AS reading
         ),
         ranked_readings AS (
-            SELECT
-                *,
-                row_number() OVER (
+            SELECT DISTINCT *,
+                rank() OVER (
                     PARTITION BY sensor_id, observed_at
                     ORDER BY fetched_at DESC
                 ) AS rank,
@@ -160,6 +160,7 @@ def stage_measurements(
             observed_at,
             observed_to,
             value,
+            value_text,
             n_versions,
             value_changed
         FROM ranked_readings

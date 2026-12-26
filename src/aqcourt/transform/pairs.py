@@ -41,6 +41,7 @@ def build_pairs(
                 r.observed_at,
                 r.observed_to,
                 r.value,
+                r.status,
                 m.lat,
                 m.lon,
                 r.observed_at + (r.observed_to - r.observed_at) / 2 AS middle
@@ -49,6 +50,7 @@ def build_pairs(
             WHERE r.value IS NOT NULL
                 AND r.observed_to IS NOT NULL
         ),
+
         claim AS (
             SELECT
                 city_id,
@@ -61,6 +63,7 @@ def build_pairs(
             WHERE pm2_5 IS NOT NULL
                 AND valid_at > fetched_at
         ),
+
         paired AS (
             SELECT
                 r.city_id,
@@ -71,6 +74,7 @@ def build_pairs(
                 a.fetched_at,
                 (epoch(r.middle) - epoch(a.fetched_at)) / 3600.0 AS lead_hours,
                 r.value AS observed_value,
+                r.status AS reading_status,
                 a.pm2_5 + (b.pm2_5 - a.pm2_5)
                     * ((epoch(r.middle) - epoch(a.valid_at)) / 3600.0)
                     AS forecast_value,
@@ -111,7 +115,8 @@ def build_pairs(
             observed_value,
             forecast_value,
             forecast_value - observed_value AS error,
-            distance_km
+            distance_km,
+            reading_status
         FROM paired
         ORDER BY sensor_id, observed_at, fetched_at
     """

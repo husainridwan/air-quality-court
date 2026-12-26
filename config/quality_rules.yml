@@ -32,3 +32,13 @@ rules:
   - id: duplicate_reading
     description: The extra copy would be counted twice
     severity: reject
+
+  - id: unreadable_value
+    description: The reading is text, such as "n/a", not a number
+    severity: reject
+    params: {}
+
+  - id: future_time
+    description: A reading cannot start after the moment it was fetched
+    severity: reject
+    params: {}

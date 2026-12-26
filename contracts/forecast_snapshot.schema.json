@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Forecast snapshot: one city, one fetch (Open-Meteo)",
+  "type": "object",
+  "required": ["city_id", "fetched_at", "response"],
+  "properties": {
+    "city_id": { "type": "string", "minLength": 1 },
+    "fetched_at": { "$ref": "#/$defs/utc_timestamp" },
+    "response": {
+      "type": "object",
+      "required": ["latitude", "longitude", "hourly_units", "hourly"],
+      "properties": {
+        "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+        "longitude": { "type": "number", "minimum": -180, "maximum": 180 },
+        "hourly_units": {
+          "type": "object",
+          "required": ["pm2_5"],
+          "properties": { "pm2_5": { "const": "\u03bcg/m\u00b3" } }
+        },
+        "hourly": {
+          "type": "object",
+          "required": ["time", "pm2_5"],
+          "properties": {
+            "time": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:00$" }
+            },
+            "pm2_5": { "type": "array", "items": { "type": "number" } }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "utc_timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|\\+00:00)$"
+    }
+  }
+}

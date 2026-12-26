@@ -55,6 +55,14 @@ def run(tmp_path, pairs, readings=(), rejected=()):
         con.execute(
             f"COPY r TO '{data}/{target}/measurements.parquet' (FORMAT PARQUET)"
         )
+    (data / "staging").mkdir()
+    (data / "raw").mkdir()
+    (data / "raw" / "one.json").write_text("{}")
+    (data / "raw" / "_runs").mkdir()
+    (data / "raw" / "_runs" / "log.json").write_text("{}")
+    con.execute(
+        f"COPY (SELECT 1 AS x) TO '{data}/staging/forecast.parquet' (FORMAT PARQUET)"
+    )
     out = tmp_path / "web" / "data" / "cities.json"
     publish(data, CITIES, SETTINGS, out)
     return json.loads(out.read_text())
@@ -190,3 +198,32 @@ def test_each_provider_is_credited_once():
 def test_the_page_reads_the_published_file_and_carries_no_data_of_its_own():
     page = (ROOT / "web" / "index.html").read_text(encoding="utf-8")
     assert "fetch('data/cities.json'" in page and 'id="data"' not in page
+
+
+def test_the_run_counts_come_from_the_files(tmp_path):
+    readings = [
+        ("delhi", END, "trusted"),
+        ("delhi", END - timedelta(days=9), "suspect"),
+    ]
+    counts = run(
+        tmp_path, [pair(0, 5, 10, 12)], readings, [("delhi", END, "rejected")]
+    )["run"]
+    assert (
+        counts["readings"],
+        counts["trusted"],
+        counts["suspect"],
+        counts["rejected"],
+    ) == (3, 1, 1, 1)
+    assert (counts["raw_files"], counts["forecast_rows"], counts["pairs"]) == (1, 1, 1)
+
+
+def test_the_drawing_is_offered_only_when_the_file_exists(tmp_path):
+    settings = {**SETTINGS, "site": {**SITE, "diagram": "a/pipeline.svg"}}
+    run(tmp_path, [pair(0, 5, 10, 12)])
+    out = tmp_path / "web" / "data" / "cities.json"
+    assert publish(tmp_path / "data", CITIES, settings, out)["diagram"] is None
+    (tmp_path / "web" / "a").mkdir()
+    (tmp_path / "web" / "a" / "pipeline.svg").write_text("<svg/>")
+    assert (
+        publish(tmp_path / "data", CITIES, settings, out)["diagram"] == "a/pipeline.svg"
+    )

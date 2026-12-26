@@ -3,7 +3,7 @@
   "title": "web/data/cities.json: what the website may rely on",
   "type": "object",
   "additionalProperties": false,
-  "required": ["sitting", "chart", "rules", "sources", "cities"],
+  "required": ["sitting", "chart", "rules", "sources", "run", "diagram", "cities"],
   "properties": {
     "sitting": {
       "type": "object",
@@ -23,6 +23,11 @@
       "type": "array",
       "items": { "type": "object", "required": ["provider", "licence"] }
     },
+    "run": {
+      "type": "object",
+      "required": ["built_at", "raw_files", "forecast_rows", "readings", "trusted", "suspect", "rejected", "pairs", "sensors", "rules"]
+    },
+    "diagram": { "type": ["string", "null"] },
     "cities": {
       "type": "array",
       "minItems": 1,

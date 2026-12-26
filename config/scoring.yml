@@ -7,4 +7,5 @@ site:
   headline_lead_hours: 24   # claim, truth and bias use forecasts made less than this far ahead
   chart_hours: 72           # hours drawn on the line chart
   cutoff_ug_m3: 10          # a bias beyond this is "Understated" or "Overstated"
+  diagram: a/pipeline.svg   # your own drawing under web/; shown only once the file exists
   mixed_mae_ug_m3: 20       # bias inside the cut-off but typical miss above this: "Misses both ways"

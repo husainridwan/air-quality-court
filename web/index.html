@@ -33,7 +33,7 @@ p{margin:0;text-wrap:pretty}button{font:inherit;color:inherit;cursor:pointer}a{c
 @media(max-width:640px){.top nav a:not(:nth-child(2)){display:none}.top .mark{font-size:21px}}
 </style>
 <header class="top" id="top"><a class="mark" href="#court">The Air Quality Court</a>
-<nav aria-label="Sections"><a href="#evidence">Evidence</a><a href="#docket">Docket</a><a href="#method">Method</a><a href="#about">About</a></nav></header>
+<nav aria-label="Sections"><a href="#evidence">Evidence</a><a href="#docket">Docket</a><a href="#pipeline">Pipeline</a><a href="#method">Method</a><a href="#about">About</a></nav></header>
 
 <style>
 #court{height:520vh;position:relative}
@@ -117,6 +117,22 @@ p{margin:0;text-wrap:pretty}button{font:inherit;color:inherit;cursor:pointer}a{c
 .rows s i{position:absolute;top:0;bottom:0}.rows u{text-decoration:none;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 @media(max-width:860px){.dk{grid-template-columns:minmax(0,1fr)}.gl{position:static;max-width:420px;margin:auto}}
 @media(max-width:520px){.rows button{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 56px}.rows em{display:none}}
+#pipeline{background:var(--deep)}
+.flow{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;counter-reset:s}
+.flow>li{position:relative;counter-increment:s;border-top:2px solid var(--brass);padding-top:12px}
+.flow>li+li::before{content:"›";position:absolute;left:-19px;top:46%;color:var(--brass);font-size:26px}
+.flow h3{font-size:25px;margin-bottom:12px}.flow h3::before{content:counter(s) ". "}
+.node{border:1px solid var(--rule);border-radius:4px;padding:10px 12px;margin-bottom:10px;background:rgba(244,234,211,.04)}
+.node b{display:block;line-height:1.3}.node small{display:block;color:var(--soft);font-size:14px;line-height:1.4;margin-top:4px}
+.node.later{border-style:dashed;opacity:.85;background:none}
+.across{margin-top:14px;border:1px solid var(--brass);border-radius:4px;padding:12px 16px;font-size:15px}
+.across b{color:var(--brass)}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px;margin:40px 0 0}
+.tally dt{font:500 clamp(34px,3.6vw,50px)/1 Melodrama,Georgia,serif;color:var(--ivory)}.tally div{display:flex;flex-direction:column}.tally dd{margin:6px 0 0;color:var(--soft);font-size:15px}
+#drawing{display:block;width:100%;height:auto;margin-top:36px;background:var(--ivory);border-radius:4px;padding:12px}#drawing[hidden]{display:none}
+@media(min-width:961px){#drawing:not([hidden])~.flow,#drawing:not([hidden])~.across{display:none}}
+@media(max-width:960px){#drawing{display:none}}
+@media(max-width:960px){.flow{grid-template-columns:minmax(0,1fr)}.flow>li+li::before{content:"↓";left:50%;top:-27px;font-size:20px}}
 #method{background:#3b1f14}
 .steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px 48px}
 .steps li{border-top:2px solid var(--brass);padding-top:14px}.steps h3{font-size:32px;margin-bottom:8px}.steps p{color:#ecdcc6}
@@ -143,6 +159,23 @@ footer a{text-decoration:none}footer a:hover{color:var(--brass);text-decoration:
 <div class="dk"><div class="gl"><canvas id="globe" aria-hidden="true"></canvas><p>Drag to turn the globe. Taller pins mean bigger misses: violet too low, teal too high.</p></div><ol class="rows" id="rows"></ol></div>
 </div></section>
 
+<section class="band" id="pipeline"><div class="in">
+<h2>How the evidence travels</h2>
+<p class="lede">The court is the last step of a data pipeline. Solid boxes are built and running; dashed boxes are planned.</p>
+<img id="drawing" alt="Diagram of the pipeline from ingestion to the website" hidden>
+<ol class="flow">
+<li><h3>Sources</h3><div class="node"><b>Open-Meteo</b><small>Hourly PM2.5 forecast: the claim</small></div><div class="node"><b>OpenAQ</b><small>Ground monitors: the truth</small></div></li>
+<li><h3>Ingest</h3><div class="node"><b>Python collectors</b><small>Retries with backoff, whole files or none</small></div><div class="node later"><b>A year of history</b><small>Planned: OpenAQ archive</small></div></li>
+<li><h3>Store</h3><div class="node"><b>Raw JSON, never edited</b><small>A git data branch, one file per fetch</small></div><div class="node later"><b>Object storage</b><small>Planned: the data lake</small></div></li>
+<li><h3>Process</h3><div class="node"><b>Contracts</b><small>A changed shape or unit stops the run</small></div><div class="node"><b>DuckDB tables</b><small>Staging, forecast-reading pairs, scores, in Parquet</small></div><div class="node"><b>Quality gate</b><small id="prules"></small></div><div class="node later"><b>dbt and PySpark</b><small>Planned: tested SQL, and a scale comparison</small></div></li>
+<li><h3>Serve</h3><div class="node"><b>One checked file</b><small>cities.json, held to a contract</small></div><div class="node"><b>This courtroom</b><small>A static website</small></div><div class="node later"><b>BigQuery</b><small>Planned: the warehouse</small></div></li>
+</ol>
+<p class="across"><b>Orchestration:</b> GitHub Actions collects the data every day. Airflow is planned to run every step in order.</p>
+<p class="across"><b>Checks:</b> automated tests on each stage; rejected readings are kept, with the reason.</p>
+<dl class="tally" id="tally"></dl>
+<p class="note" id="built" style="margin-top:18px"></p>
+</div></section>
+
 <section class="band" id="method"><div class="in">
 <h2>How a case is heard</h2>
 <ol class="steps">
@@ -158,7 +191,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--brass);text-decoration:
 <div><p class="brand">The Air Quality Court</p>
 <p>A data engineering project that puts air-pollution forecasts on trial. A forecast makes a claim about the fine dust a city will breathe; ground monitors record what arrived.</p>
 <p>The aim is to show, city by city and in the open, how far that forecast can be trusted, and how good the evidence behind each answer is.</p></div>
-<nav aria-label="The court"><h3>The court</h3><ul><li><a href="#court">Courtroom</a></li><li><a href="#evidence">Evidence</a></li><li><a href="#docket">Docket</a></li><li><a href="#method">Method</a></li></ul></nav>
+<nav aria-label="The court"><h3>The court</h3><ul><li><a href="#court">Courtroom</a></li><li><a href="#evidence">Evidence</a></li><li><a href="#docket">Docket</a></li><li><a href="#pipeline">Pipeline</a></li><li><a href="#method">Method</a></li></ul></nav>
 <div><h3>Data</h3><ul><li><a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo forecasts</a> (CC BY 4.0, from Copernicus CAMS models)</li><li><a href="https://openaq.org">Readings via OpenAQ</a></li></ul><ul id="providers"></ul></div>
 <div><h3>Project</h3><ul><li><a href="https://github.com/husainridwan/air-quality-court">Source code on GitHub</a></li><li><a href="data/cities.json">The data behind this page</a></li></ul></div>
 </div>
@@ -173,7 +206,7 @@ let J;
 try{const r=await fetch('data/cities.json',{cache:'no-cache'});if(!r.ok)throw new Error(r.status);J=await r.json()}
 catch(e){console.error('data/cities.json did not load (locally: run make publish)',e);
  document.querySelector('#c0 p').textContent='The court records could not be loaded, so no case can be heard. Please try again later.';
- $('court').style.height='100svh';document.querySelectorAll('#c1,#c2,#c3,.case,#bar,#evidence,#docket,#method,.top nav,#about nav').forEach(x=>x.style.display='none');return}
+ $('court').style.height='100svh';document.querySelectorAll('#c1,#c2,#c3,.case,#bar,#evidence,#docket,#pipeline,#method,.top nav,#about nav').forEach(x=>x.style.display='none');return}
 const D=J.cities,Q=J.rules,SCALE=210,MOTES=325;
 const V={u:['Understated','var(--low)','#6b4bc4'],o:['Overstated','var(--high)','#0b7f74'],h:['Holds up','var(--ok)','#7a6a3a'],m:['Misses both ways','var(--both)','#b8402c'],n:['No ruling','var(--soft)','#8a8a80']};
 const kind=c=>c.verdict||'n',sg=v=>v==null?'—':(v>0?'+':v<0?'−':'')+Math.abs(v),num=v=>v==null?'—':v,poss=n=>n+(n.endsWith('s')?'’':'’s');
@@ -218,6 +251,11 @@ $('mlead').textContent=` The headline figures use forecasts made less than ${Q.h
 $('mrule').textContent=`A bias within ${Q.cutoff_ug_m3} µg/m³ holds up, unless the typical miss is above ${Q.mixed_mae_ug_m3}: then it misses both ways. These cut-offs are provisional.`;
 $('mappeal').textContent=`${days} days is too short to judge any city for good. Every verdict here can change with more evidence.`;
 $('sitting').textContent=`This sitting: ${day(J.sitting.start)} to ${day(J.sitting.end,{year:'numeric'})}, PM2.5, times in UTC.`;
+const N=J.run,fmt=v=>v.toLocaleString('en-GB');
+if(J.diagram){$('drawing').src=J.diagram;$('drawing').hidden=false}
+$('prules').textContent=`${N.rules} rules mark each reading trusted, suspect or rejected`;
+$('tally').innerHTML=[[N.raw_files,'raw files kept'],[N.forecast_rows,'forecast rows'],[N.readings,`readings from ${N.sensors} sensors`],[N.trusted,'readings trusted'],[N.suspect,'suspect, never scored'],[N.rejected,'rejected, with reasons'],[N.pairs,'forecast-reading pairs']].map(([v,l])=>`<div><dt>${fmt(v)}</dt><dd>${l}</dd></div>`).join('');
+$('built').textContent=`Counted over everything collected, not only this sitting. Built ${day(N.built_at,{year:'numeric'})}.`;
 $('providers').innerHTML=(J.sources||[]).map(s=>`<li>${s.provider} (${s.licence})</li>`).join('');
 window.COURT={D,kind,SCALE,on:f=>subs.push(f),get sel(){return sel},pick(i){sel=(i+D.length)%D.length;render();subs.forEach(f=>f(sel))}};
 $('chips').onclick=e=>{const b=e.target.closest('button');b&&COURT.pick(+b.dataset.i)};

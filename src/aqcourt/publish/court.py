@@ -7,7 +7,7 @@ Nothing is made up here: a number that cannot be computed is written as null.
 
 import json
 import os
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
@@ -19,6 +19,7 @@ DATA = Path("data")
 CITIES = Path("config/cities.yml")
 SCORING = Path("config/scoring.yml")
 OUT = Path("web/data/cities.json")
+RULES = Path("config/quality_rules.yml")
 CONTRACT = Path(__file__).parents[3] / "contracts" / "court_site.schema.json"
 LEAD_BUCKETS = 3  # the page shows 0-24, 24-48 and 48-72 hours ahead
 
@@ -137,6 +138,34 @@ def _sources(cities: list[dict]) -> list[dict]:
     return [{"provider": p, "licence": lic} for p, lic in sorted(pairs)]
 
 
+def _run(con, data: Path) -> dict:
+    """What this build of the pipeline handled, counted from its own files."""
+
+    def count(*parts: str) -> int:
+        path = quote(data.joinpath(*parts))
+        return con.execute(f"SELECT count(*) FROM read_parquet({path})").fetchone()[0]
+
+    statuses = dict(
+        con.execute("SELECT status, count(*) FROM readings GROUP BY status").fetchall()
+    )
+    sensors = con.execute(
+        f"SELECT count(DISTINCT sensor_id) FROM read_parquet({quote(data / 'clean' / 'pairs.parquet')})"
+    ).fetchone()[0]
+    return {
+        # the _runs folders hold the collectors' own logs, not data
+        "raw_files": sum(
+            1 for f in (data / "raw").rglob("*.json") if "_runs" not in f.parts
+        ),
+        "forecast_rows": count("staging", "forecast.parquet"),
+        "readings": sum(statuses.values()),
+        "trusted": statuses.get("trusted", 0),
+        "suspect": statuses.get("suspect", 0),
+        "rejected": statuses.get("rejected", 0),
+        "pairs": count("clean", "pairs.parquet"),
+        "sensors": sensors,
+    }
+
+
 def build_court(con, data: Path, cities: list[dict], settings: dict) -> dict:
     """Read the clean tables and return the whole document for the website."""
     site = settings["site"]
@@ -204,6 +233,7 @@ def build_court(con, data: Path, cities: list[dict], settings: dict) -> dict:
             "min_readings": settings["min_readings"],
         },
         "sources": _sources(cities),
+        "run": _run(con, data),
         "cities": out,
     }
 
@@ -218,13 +248,22 @@ def check(document: dict) -> None:
             raise ValueError(f"{city['id']}: the chart series must have {hours} hours")
 
 
-def publish(data: Path, cities: list[dict], settings: dict, out: Path) -> dict:
+def publish(
+    data: Path, cities: list[dict], settings: dict, out: Path, rules: int = 0
+) -> dict:
     """Build the document and write it atomically, so the page never reads half a file."""
     con = connect()
     try:
         document = build_court(con, data, cities, settings)
     finally:
         con.close()
+    document["run"]["rules"] = rules
+    document["run"]["built_at"] = _iso(datetime.now(UTC))
+    # a drawing is shown only when the file really is there
+    drawing = settings["site"].get("diagram")
+    document["diagram"] = (
+        drawing if drawing and (out.parent.parent / drawing).is_file() else None
+    )
     check(document)
     out.parent.mkdir(parents=True, exist_ok=True)
     temporary = out.with_name(out.name + ".tmp")
@@ -238,7 +277,10 @@ def publish(data: Path, cities: list[dict], settings: dict, out: Path) -> dict:
 
 def main() -> int:
     """Publish from the clean tables and print one line per headline fact."""
-    document = publish(DATA, load_yaml(CITIES)["cities"], load_yaml(SCORING), OUT)
+    rules = len(load_yaml(RULES)["rules"])
+    document = publish(
+        DATA, load_yaml(CITIES)["cities"], load_yaml(SCORING), OUT, rules
+    )
     cities = document["cities"]
     print(f"sitting:  {document['sitting']['start']} to {document['sitting']['end']}")
     print(

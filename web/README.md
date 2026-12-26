@@ -26,6 +26,8 @@ Its shape is fixed by `contracts/court_site.schema.json`. The settings are under
 - `chart.start`, `chart.hours`: what the hourly series cover
 - `rules`: the cut-offs the verdicts used
 - `sources`: monitor providers and licences, shown in the footer
+- `run`: counts for the Pipeline section (all data collected, not only the sitting)
+- `diagram`: your own pipeline drawing. `web/a/pipeline.svg` is drawn by `python3 design/pipeline_diagram.py`; edit that script, or replace the file with your own export. Wide screens show it instead of the stage boxes
 - per city:
   - `verdict`: `u` understated, `o` overstated, `m` misses both ways, `h` holds up, `null` not enough evidence
   - `claim`, `truth`, `bias`: forecasts made under 24 h ahead against the same readings, so `claim - truth = bias`

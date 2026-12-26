@@ -1,4 +1,4 @@
-.PHONY: setup test lint format snapshot measurements transform
+.PHONY: setup test lint format snapshot measurements transform publish site
 
 setup:
 	uv sync
@@ -21,3 +21,9 @@ measurements:
 
 transform:
 	uv run python -m aqcourt.transform.run
+
+publish:
+	uv run python -m aqcourt.publish.court
+
+site:
+	uv run python -m http.server 8000 --directory web

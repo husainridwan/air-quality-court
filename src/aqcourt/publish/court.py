@@ -1,0 +1,252 @@
+"""Write web/data/cities.json, the only data the website reads.
+
+uv run python -m aqcourt.publish.court
+
+Nothing is made up here: a number that cannot be computed is written as null.
+"""
+
+import json
+import os
+from datetime import timedelta
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+
+from aqcourt.config import load_yaml
+from aqcourt.transform.common import connect, quote
+
+DATA = Path("data")
+CITIES = Path("config/cities.yml")
+SCORING = Path("config/scoring.yml")
+OUT = Path("web/data/cities.json")
+CONTRACT = Path(__file__).parents[3] / "contracts" / "court_site.schema.json"
+LEAD_BUCKETS = 3  # the page shows 0-24, 24-48 and 48-72 hours ahead
+
+
+def verdict(bias: float | None, mae: float | None, site: dict) -> str | None:
+    """'u' understated, 'o' overstated, 'm' misses both ways, 'h' holds up, None if unknown."""
+    if bias is None or mae is None:
+        return None
+    if bias < -site["cutoff_ug_m3"]:
+        return "u"
+    if bias > site["cutoff_ug_m3"]:
+        return "o"
+    return "m" if mae > site["mixed_mae_ug_m3"] else "h"
+
+
+def _round(value: float | None) -> float | None:
+    return None if value is None else round(value, 1)
+
+
+def _iso(moment) -> str:
+    return moment.strftime("%Y-%m-%dT%H:%M:00Z")
+
+
+def _headline(con, city_id: str, lead_hours: float) -> dict:
+    """Claim, truth, bias and typical miss from the SAME readings, so claim - truth = bias."""
+    n, sensors, claim, truth, mae = con.execute(
+        """
+        SELECT count(*), count(DISTINCT sensor_id), avg(claim), avg(truth), avg(miss)
+        FROM (
+            SELECT sensor_id, observed_at,
+                   avg(forecast_value) AS claim, any_value(observed_value) AS truth,
+                   avg(abs(error)) AS miss
+            FROM recent
+            WHERE city_id = ? AND reading_status = 'trusted' AND lead_hours < ?
+            GROUP BY sensor_id, observed_at
+        )
+        """,
+        [city_id, lead_hours],
+    ).fetchone()
+    claim, truth = _round(claim), _round(truth)
+    return {
+        "n": n,
+        "sensors": sensors,
+        "claim": claim,
+        "truth": truth,
+        # from the rounded pair, so the three numbers on the page always add up
+        "bias": None if claim is None else round(claim - truth, 1),
+        "mae_day": _round(mae),
+    }
+
+
+def _by_notice(con, city_id: str, minimum: int) -> list:
+    """Typical miss for each 24 h notice bucket; null where there are too few readings."""
+    found = {
+        bucket: (count, miss)
+        for bucket, count, miss in con.execute(
+            """
+            SELECT bucket, count(*), avg(miss)
+            FROM (
+                SELECT CAST(floor(lead_hours / 24) AS INTEGER) AS bucket,
+                       avg(abs(error)) AS miss
+                FROM recent
+                WHERE city_id = ? AND reading_status = 'trusted'
+                GROUP BY sensor_id, observed_at, bucket
+            )
+            GROUP BY bucket
+            """,
+            [city_id],
+        ).fetchall()
+    }
+    return [
+        _round(found[b][1]) if b in found and found[b][0] >= minimum else None
+        for b in range(LEAD_BUCKETS)
+    ]
+
+
+def _series(con, city_id: str, start, hours: int, lead_hours: float) -> tuple:
+    """Two lists of hourly values: forecast and measured, null where there is no trusted reading."""
+    rows = con.execute(
+        """
+        SELECT hour, avg(claim), avg(truth)
+        FROM (
+            SELECT sensor_id, date_trunc('hour', observed_at) AS hour,
+                   avg(forecast_value) AS claim, any_value(observed_value) AS truth
+            FROM recent
+            WHERE city_id = ? AND reading_status = 'trusted' AND lead_hours < ?
+            GROUP BY sensor_id, observed_at
+        )
+        GROUP BY hour
+        """,
+        [city_id, lead_hours],
+    ).fetchall()
+    by_hour = {hour: (claim, truth) for hour, claim, truth in rows}
+    slots = [start + timedelta(hours=i) for i in range(hours)]
+    forecast = [_round(by_hour[s][0]) if s in by_hour else None for s in slots]
+    measured = [_round(by_hour[s][1]) if s in by_hour else None for s in slots]
+    return forecast, measured
+
+
+def _evidence(con, city_id: str, first) -> list[int]:
+    """[trusted, suspect, rejected] readings inside the sitting."""
+    counts = dict(
+        con.execute(
+            "SELECT status, count(*) FROM readings WHERE city_id = ? AND observed_at > ? GROUP BY status",
+            [city_id, first],
+        ).fetchall()
+    )
+    return [counts.get(key, 0) for key in ("trusted", "suspect", "rejected")]
+
+
+def _sources(cities: list[dict]) -> list[dict]:
+    """Each monitor provider and its licence, once, for the credits on the page."""
+    pairs = {
+        (m["provider"], m["licence"]) for c in cities for m in c.get("monitors", [])
+    }
+    return [{"provider": p, "licence": lic} for p, lic in sorted(pairs)]
+
+
+def build_court(con, data: Path, cities: list[dict], settings: dict) -> dict:
+    """Read the clean tables and return the whole document for the website."""
+    site = settings["site"]
+    pairs = quote(data / "clean" / "pairs.parquet")
+    end = con.execute(f"SELECT max(observed_at) FROM read_parquet({pairs})").fetchone()[
+        0
+    ]
+    if end is None:
+        raise ValueError("no pairs to publish: run the transform first")
+    first = end - timedelta(days=site["window_days"])
+    # the parameters cannot go inside CREATE VIEW, and `first` is our own timestamp
+    con.execute(
+        f"CREATE OR REPLACE TEMPORARY VIEW recent AS SELECT * FROM read_parquet({pairs}) "
+        f"WHERE observed_at > TIMESTAMP '{first}'"
+    )
+    clean = quote(data / "clean" / "measurements.parquet")
+    rejected = quote(data / "quarantine" / "measurements.parquet")
+    con.execute(
+        f"CREATE OR REPLACE TEMPORARY VIEW readings AS "
+        f"SELECT city_id, observed_at, status FROM read_parquet({clean}) "
+        f"UNION ALL SELECT city_id, observed_at, status FROM read_parquet({rejected})"
+    )
+    started = con.execute("SELECT min(observed_at) FROM recent").fetchone()[0]
+    chart_start = end.replace(minute=0, second=0, microsecond=0) - timedelta(
+        hours=site["chart_hours"] - 1
+    )
+
+    out = []
+    for city in cities:
+        cid = city["city_id"]
+        head = _headline(con, cid, site["headline_lead_hours"])
+        forecast, measured = _series(
+            con, cid, chart_start, site["chart_hours"], site["headline_lead_hours"]
+        )
+        enough = head["n"] >= settings["min_readings"]
+        code = verdict(head["bias"], head["mae_day"], site) if enough else None
+        out.append(
+            {
+                "id": cid,
+                "name": city["name"],
+                "lat": city["lat"],
+                "lon": city["lon"],
+                "verdict": code,
+                "bias": head["bias"],
+                "claim": head["claim"],
+                "truth": head["truth"],
+                "one": int(head["sensors"] == 1),
+                "mixed": int(code == "m"),
+                "sensors": head["sensors"],
+                "n": head["n"],
+                "enough": enough,
+                "f": forecast,
+                "t": measured,
+                "mae": _by_notice(con, cid, settings["min_readings"]),
+                "ev": _evidence(con, cid, first),
+            }
+        )
+    return {
+        "sitting": {"start": _iso(started), "end": _iso(end)},
+        "chart": {"start": _iso(chart_start), "hours": site["chart_hours"]},
+        "rules": {
+            "cutoff_ug_m3": site["cutoff_ug_m3"],
+            "mixed_mae_ug_m3": site["mixed_mae_ug_m3"],
+            "headline_lead_hours": site["headline_lead_hours"],
+            "min_readings": settings["min_readings"],
+        },
+        "sources": _sources(cities),
+        "cities": out,
+    }
+
+
+def check(document: dict) -> None:
+    """Stop before writing anything the page could not rely on."""
+    schema = json.loads(CONTRACT.read_text(encoding="utf-8"))
+    Draft202012Validator(schema).validate(document)
+    hours = document["chart"]["hours"]
+    for city in document["cities"]:
+        if len(city["f"]) != hours or len(city["t"]) != hours:
+            raise ValueError(f"{city['id']}: the chart series must have {hours} hours")
+
+
+def publish(data: Path, cities: list[dict], settings: dict, out: Path) -> dict:
+    """Build the document and write it atomically, so the page never reads half a file."""
+    con = connect()
+    try:
+        document = build_court(con, data, cities, settings)
+    finally:
+        con.close()
+    check(document)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    temporary = out.with_name(out.name + ".tmp")
+    temporary.write_text(
+        json.dumps(document, separators=(",", ":"), allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
+    os.replace(temporary, out)
+    return document
+
+
+def main() -> int:
+    """Publish from the clean tables and print one line per headline fact."""
+    document = publish(DATA, load_yaml(CITIES)["cities"], load_yaml(SCORING), OUT)
+    cities = document["cities"]
+    print(f"sitting:  {document['sitting']['start']} to {document['sitting']['end']}")
+    print(
+        f"cities:   {len(cities)}, with a verdict: {sum(c['verdict'] is not None for c in cities)}"
+    )
+    print(f"written:  {OUT} ({OUT.stat().st_size // 1024} KB)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

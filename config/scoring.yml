@@ -1,3 +1,10 @@
 # How forecasts are scored. Change a number here and rerun `make transform`.
 lead_bucket_hours: 24     # a pair 30 h before its reading falls in bucket 1 (24 to 48 h)
 min_readings: 30          # fewer readings than this in a group: shown, but marked not enough
+# The website. The pipeline and the page both use these, so change them here only.
+site:
+  window_days: 7            # the "sitting": the newest reading and the days before it
+  headline_lead_hours: 24   # claim, truth and bias use forecasts made less than this far ahead
+  chart_hours: 72           # hours drawn on the line chart
+  cutoff_ug_m3: 10          # a bias beyond this is "Understated" or "Overstated"
+  mixed_mae_ug_m3: 20       # bias inside the cut-off but typical miss above this: "Misses both ways"

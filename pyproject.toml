@@ -26,3 +26,7 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.7",
 ]
+
+[tool.ruff]
+# the Blender scripts that built the room are not part of the pipeline
+extend-exclude = ["design"]

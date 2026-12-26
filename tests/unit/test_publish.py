@@ -1,0 +1,192 @@
+import json
+from datetime import datetime, timedelta
+from pathlib import Path
+
+import pytest
+from jsonschema import Draft202012Validator
+
+from aqcourt.config import load_yaml
+from aqcourt.publish.court import _sources, check, publish, verdict
+from aqcourt.transform.common import connect
+
+ROOT = Path(__file__).parents[2]
+SCHEMA = json.loads((ROOT / "contracts" / "court_site.schema.json").read_text())
+SITE = {
+    "window_days": 7,
+    "headline_lead_hours": 24,
+    "chart_hours": 4,
+    "cutoff_ug_m3": 10,
+    "mixed_mae_ug_m3": 20,
+}
+SETTINGS = {"min_readings": 2, "site": SITE}
+CITIES = [
+    {"city_id": "delhi", "name": "Delhi", "lat": 28.6, "lon": 77.2},
+    {"city_id": "oslo", "name": "Oslo", "lat": 59.9, "lon": 10.7},
+]
+END = datetime(2026, 12, 20, 12, 0)
+
+
+def pair(
+    hours_before_end, lead, observed, forecast, sensor=1, status="trusted", city="delhi"
+):
+    at = END - timedelta(hours=hours_before_end)
+    return (city, sensor, at, lead, observed, forecast, forecast - observed, status)
+
+
+def run(tmp_path, pairs, readings=(), rejected=()):
+    """Write the clean tables the publisher reads, publish, and return the document."""
+    con = connect()
+    con.execute(
+        "CREATE TABLE p (city_id VARCHAR, sensor_id BIGINT, observed_at TIMESTAMP, lead_hours DOUBLE, "
+        "observed_value DOUBLE, forecast_value DOUBLE, error DOUBLE, reading_status VARCHAR)"
+    )
+    if pairs:
+        con.executemany("INSERT INTO p VALUES (?,?,?,?,?,?,?,?)", pairs)
+    data = tmp_path / "data"
+    for name in ("clean", "quarantine"):
+        (data / name).mkdir(parents=True)
+    con.execute(f"COPY p TO '{data}/clean/pairs.parquet' (FORMAT PARQUET)")
+    for target, rows in (("clean", readings), ("quarantine", rejected)):
+        con.execute(
+            "CREATE OR REPLACE TABLE r (city_id VARCHAR, observed_at TIMESTAMP, status VARCHAR)"
+        )
+        if rows:
+            con.executemany("INSERT INTO r VALUES (?,?,?)", list(rows))
+        con.execute(
+            f"COPY r TO '{data}/{target}/measurements.parquet' (FORMAT PARQUET)"
+        )
+    out = tmp_path / "web" / "data" / "cities.json"
+    publish(data, CITIES, SETTINGS, out)
+    return json.loads(out.read_text())
+
+
+def city(document, name="delhi"):
+    return next(c for c in document["cities"] if c["id"] == name)
+
+
+def test_the_file_meets_the_site_contract_even_for_a_city_with_no_data(tmp_path):
+    document = run(tmp_path, [pair(0, 5, 100, 80), pair(1, 5, 100, 80)])
+    Draft202012Validator(SCHEMA).validate(document)
+    empty = city(document, "oslo")
+    assert (empty["verdict"], empty["bias"], empty["claim"], empty["truth"]) == (
+        None,
+    ) * 4
+    assert empty["n"] == 0 and empty["mae"] == [None, None, None]
+
+
+def test_claim_minus_truth_is_the_bias(tmp_path):
+    pairs = [
+        pair(0, 5, 100, 80),
+        pair(1, 5, 50, 20),
+        pair(1, 15, 50, 40),
+        pair(2, 30, 10, 999),
+    ]
+    delhi = city(run(tmp_path, pairs))
+    assert delhi["claim"] - delhi["truth"] == pytest.approx(delhi["bias"])
+    assert (delhi["claim"], delhi["truth"], delhi["bias"]) == (55.0, 75.0, -20.0)
+    assert delhi["n"] == 2  # the reading predicted twice counts once
+
+
+def test_old_forecasts_stay_out_of_the_headline_but_appear_by_notice(tmp_path):
+    pairs = [
+        pair(0, 5, 100, 90),
+        pair(1, 5, 100, 90),
+        pair(0, 30, 100, 40),
+        pair(1, 30, 100, 40),
+    ]
+    delhi = city(run(tmp_path, pairs))
+    assert delhi["bias"] == -10.0
+    assert delhi["mae"] == [10.0, 60.0, None]
+
+
+def test_suspect_readings_are_never_scored(tmp_path):
+    pairs = [pair(0, 5, 100, 90), pair(1, 5, 0, 90, status="suspect")]
+    assert city(run(tmp_path, pairs))["truth"] == 100.0
+
+
+def test_readings_older_than_the_window_are_left_out(tmp_path):
+    pairs = [pair(0, 5, 10, 10), pair(1, 5, 10, 10), pair(8 * 24, 5, 500, 10)]
+    delhi = city(run(tmp_path, pairs))
+    assert delhi["truth"] == 10.0 and delhi["n"] == 2
+
+
+def test_the_series_has_one_slot_per_hour_and_gaps_are_null(tmp_path):
+    document = run(
+        tmp_path, [pair(0, 5, 10, 12), pair(2, 5, 30, 33), pair(2, 5, 50, 55, sensor=2)]
+    )
+    delhi = city(document)
+    assert document["chart"] == {"start": "2026-12-20T09:00:00Z", "hours": 4}
+    assert delhi["t"] == [None, 40.0, None, 10.0]  # two sensors are averaged
+    assert delhi["f"] == [None, 44.0, None, 12.0]
+
+
+def test_evidence_counts_the_readings_in_the_window(tmp_path):
+    readings = [
+        ("delhi", END, "trusted"),
+        ("delhi", END, "suspect"),
+        ("delhi", END - timedelta(days=9), "trusted"),
+    ]
+    document = run(
+        tmp_path, [pair(0, 5, 10, 12)], readings, [("delhi", END, "rejected")]
+    )
+    assert city(document)["ev"] == [1, 1, 1]
+
+
+@pytest.mark.parametrize(
+    ("bias", "mae", "expected"),
+    [
+        (-10.1, 30, "u"),
+        (10.1, 30, "o"),
+        (10, 20, "h"),
+        (-10, 20.1, "m"),
+        (None, None, None),
+    ],
+)
+def test_the_verdict_uses_the_configured_cut_offs(bias, mae, expected):
+    assert verdict(bias, mae, SITE) == expected
+
+
+def test_publishing_with_no_pairs_is_an_error_not_an_empty_site(tmp_path):
+    with pytest.raises(ValueError, match="no pairs"):
+        run(tmp_path, [])
+
+
+def test_the_real_settings_have_every_site_value():
+    settings = load_yaml(ROOT / "config" / "scoring.yml")
+    assert set(SITE) <= set(settings["site"])
+
+
+def test_a_notice_bucket_with_too_few_readings_is_left_blank(tmp_path):
+    pairs = [pair(0, 5, 100, 90), pair(1, 5, 100, 90), pair(0, 30, 100, 40)]
+    assert city(run(tmp_path, pairs))["mae"] == [10.0, None, None]
+
+
+def test_the_three_headline_numbers_add_up_after_rounding(tmp_path):
+    pairs = [pair(0, 5, 10.44, 8.05), pair(1, 5, 10.34, 8.14)]
+    delhi = city(run(tmp_path, pairs))
+    assert delhi["bias"] == round(delhi["claim"] - delhi["truth"], 1)
+
+
+def test_too_little_evidence_gets_numbers_but_no_verdict(tmp_path):
+    delhi = city(run(tmp_path, [pair(0, 5, 100, 10)]))
+    assert delhi["enough"] is False and delhi["verdict"] is None
+    assert delhi["bias"] == -90.0
+
+
+def test_a_series_of_the_wrong_length_is_never_published(tmp_path):
+    document = run(tmp_path, [pair(0, 5, 10, 12), pair(1, 5, 10, 12)])
+    city(document)["t"].pop()
+    with pytest.raises(ValueError, match="chart series"):
+        check(document)
+
+
+def test_each_provider_is_credited_once():
+    monitor = {"provider": "AirNow", "licence": "US Public Domain"}
+    assert _sources([{"monitors": [monitor, monitor]}, {"monitors": [monitor]}]) == [
+        monitor
+    ]
+
+
+def test_the_page_reads_the_published_file_and_carries_no_data_of_its_own():
+    page = (ROOT / "web" / "index.html").read_text(encoding="utf-8")
+    assert "fetch('data/cities.json'" in page and 'id="data"' not in page

@@ -21,3 +21,9 @@ data/*/*
 .vscode/
 .DS_Store
 Thumbs.db
+
+# written by `make publish`; the deploy workflow builds its own copy
+web/data/cities.json
+
+# Fontshare fonts: free to serve from our own site, not to redistribute in a public repo
+web/a/*.woff2

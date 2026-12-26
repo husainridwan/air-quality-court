@@ -7,6 +7,10 @@ Run it over http (double-clicking `index.html` will not load the 3D room):
 
 The page reads everything from `data/cities.json`; if that file is missing, it says so.
 
+**Publishing:** `.github/workflows/pages.yml` rebuilds the data and deploys this folder to GitHub Pages
+after each successful daily collection, and on pushes that change the site or the pipeline.
+Switch it on once: repository Settings, Pages, Source: GitHub Actions.
+
 ## What is where
 
 | Path | What it is |

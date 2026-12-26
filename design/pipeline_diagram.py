@@ -54,11 +54,11 @@ COLUMNS = [
     ("Serving", None, [
         ("json", "cities.json", "held to a contract", True),
         ("court", "Court website", "static, 3D", True),
-        ("github", "GitHub Pages", "hosting", False),
+        ("github", "GitHub Pages", "rebuilt daily", True),
     ]),
 ]
 BANDS = [
-    ("Orchestration", [("githubactions", "GitHub Actions collects daily", True), ("apacheairflow", "Airflow runs the whole chain", False)]),
+    ("Orchestration", [("githubactions", "GitHub Actions collects daily, then rebuilds the site", True), ("apacheairflow", "Airflow runs the whole chain", False)]),
     ("Quality and testing", [("pytest", "pytest on every stage", True), ("check", "contracts in and out", True), ("shield", "rejected rows kept with reasons", True)]),
     ("Security", [("key", "API key held in GitHub Secrets, never in the site", True)]),
 ]
@@ -145,7 +145,7 @@ def draw() -> str:
             out.append(icon(name, x, y + 13, 24, not built))
             words = label if built else f"{label} (planned)"
             out.append(text(x + 34, y + 31, words, 15, INK if built else SOFT))
-            x += 70 + len(words) * 7.6
+            x += 90 + len(words) * 7.6
     out.append(text(LEFT, height - 18, "Logos are trademarks of their owners.", 12, SOFT))
     out.append("</svg>")
     return "\n".join(out)

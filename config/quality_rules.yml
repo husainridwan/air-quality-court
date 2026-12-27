@@ -28,6 +28,8 @@ rules:
     severity: suspect
     params:
       hours: 6
+      zero_clean_below_ug_m3: 10   # zeros are clean air if the city's other sensors average this or less
+      zero_hours: 72               # longer runs of zeros are suspect whatever the others say
 
   - id: duplicate_reading
     description: The extra copy would be counted twice

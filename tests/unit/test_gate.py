@@ -253,3 +253,39 @@ def test_changing_a_threshold_in_the_rules_changes_the_verdict(tmp_path):
             rule["params"] = {"above_ug_m3": 100}
     summary, _ = judge(tmp_path, [row(1, 0, 150.0)], rules=stricter)
     assert summary["suspect"] == 1
+
+
+def zeros_beside(tmp_path, neighbour, hours=8):
+    """Sensor 1 reads 0 for `hours`; sensor 2, in the same city, reads `neighbour` plus a wobble."""
+    later = hour(200)
+    readings = [row(1, n, 0.0, fetched=later) for n in range(hours)]
+    if neighbour is not None:
+        readings += [row(2, n, neighbour + n % 2, fetched=later) for n in range(hours)]
+    got = verdicts(tmp_path, readings)
+    return {status for (sensor, _), (status, _) in got.items() if sensor == 1}
+
+
+def test_zeros_are_clean_air_when_the_neighbours_read_low(tmp_path):
+    assert zeros_beside(tmp_path, 2.0) == {"trusted"}
+
+
+def test_zeros_stay_suspect_when_the_neighbours_read_high(tmp_path):
+    assert zeros_beside(tmp_path, 40.0) == {"suspect"}
+
+
+def test_zeros_stay_suspect_when_nothing_can_vouch(tmp_path):
+    assert zeros_beside(tmp_path, None) == {"suspect"}
+
+
+def test_very_long_zeros_stay_suspect_even_in_clean_air(tmp_path):
+    assert zeros_beside(tmp_path, 2.0, hours=72) == {"suspect"}
+
+
+def test_a_repeated_value_above_zero_is_still_stuck(tmp_path):
+    readings = [row(1, n, 3.0) for n in range(8)] + [
+        row(2, n, 2.0 + n % 2) for n in range(8)
+    ]
+    got = verdicts(tmp_path, readings)
+    assert {status for (sensor, _), (status, _) in got.items() if sensor == 1} == {
+        "suspect"
+    }

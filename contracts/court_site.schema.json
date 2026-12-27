@@ -3,7 +3,7 @@
   "title": "web/data/cities.json: what the website may rely on",
   "type": "object",
   "additionalProperties": false,
-  "required": ["sitting", "chart", "rules", "sources", "run", "diagram", "cities"],
+  "required": ["sitting", "chart", "rules", "sources", "run", "diagram", "baseline", "cities"],
   "properties": {
     "sitting": {
       "type": "object",
@@ -28,13 +28,17 @@
       "required": ["built_at", "raw_files", "forecast_rows", "readings", "trusted", "suspect", "rejected", "pairs", "sensors", "rules"]
     },
     "diagram": { "type": ["string", "null"] },
+    "baseline": {
+      "type": "object",
+      "required": ["n", "cities", "wins", "forecast_miss", "guess_miss", "left_out", "with_held"]
+    },
     "cities": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "name", "lat", "lon", "verdict", "bias", "claim", "truth", "one", "mixed", "sensors", "n", "enough", "f", "t", "mae", "ev"],
+        "required": ["id", "name", "lat", "lon", "verdict", "bias", "claim", "truth", "one", "mixed", "sensors", "n", "enough", "held", "base", "f", "t", "mae", "ev"],
         "properties": {
           "id": { "type": "string" },
           "name": { "type": "string" },
@@ -49,6 +53,8 @@
           "sensors": { "type": "integer", "minimum": 0 },
           "n": { "type": "integer", "minimum": 0 },
           "enough": { "type": "boolean" },
+          "held": { "type": ["string", "null"] },
+          "base": { "type": ["object", "null"], "required": ["n", "forecast_miss", "guess_miss"] },
           "f": { "$ref": "#/$defs/series" },
           "t": { "$ref": "#/$defs/series" },
           "mae": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "$ref": "#/$defs/number_or_missing" } },

@@ -48,10 +48,12 @@ def run(tmp_path, pairs, readings=(), rejected=()):
     con.execute(f"COPY p TO '{data}/clean/pairs.parquet' (FORMAT PARQUET)")
     for target, rows in (("clean", readings), ("quarantine", rejected)):
         con.execute(
-            "CREATE OR REPLACE TABLE r (city_id VARCHAR, observed_at TIMESTAMP, status VARCHAR)"
+            "CREATE OR REPLACE TABLE r (city_id VARCHAR, observed_at TIMESTAMP, status VARCHAR, sensor_id BIGINT, value DOUBLE)"
         )
         if rows:
-            con.executemany("INSERT INTO r VALUES (?,?,?)", list(rows))
+            con.executemany(
+                "INSERT INTO r VALUES (?,?,?,?,?)", [(*r, 1, 0.0)[:5] for r in rows]
+            )
         con.execute(
             f"COPY r TO '{data}/{target}/measurements.parquet' (FORMAT PARQUET)"
         )
@@ -227,3 +229,39 @@ def test_the_drawing_is_offered_only_when_the_file_exists(tmp_path):
     assert (
         publish(tmp_path / "data", CITIES, settings, out)["diagram"] == "a/pipeline.svg"
     )
+
+
+def yesterday(hours_before_end, value, city="delhi"):
+    return (city, END - timedelta(hours=hours_before_end + 24), "trusted", 1, value)
+
+
+def test_the_simple_guess_is_scored_on_the_same_readings(tmp_path):
+    pairs = [pair(0, 5, 100, 70), pair(1, 5, 100, 130), pair(2, 5, 100, 500)]
+    history = [yesterday(0, 90.0), yesterday(1, 96.0)]  # no value for the third reading
+    delhi = city(run(tmp_path, pairs, history))
+    assert delhi["base"] == {"n": 2, "forecast_miss": 30.0, "guess_miss": 7.0}
+
+
+def test_too_few_shared_readings_means_no_comparison(tmp_path):
+    document = run(
+        tmp_path, [pair(0, 5, 100, 70), pair(1, 5, 100, 70)], [yesterday(0, 90.0)]
+    )
+    assert city(document)["base"] is None and document["baseline"]["n"] == 0
+
+
+def test_a_held_city_has_numbers_and_a_reason_but_no_verdict(tmp_path):
+    settings = {
+        **SETTINGS,
+        "site": {**SITE, "held": {"delhi": "Sensor under review. "}},
+    }
+    pairs = [pair(0, 5, 100, 10), pair(1, 5, 100, 10)]
+    run(tmp_path, pairs, [yesterday(0, 90.0), yesterday(1, 90.0)])
+    out = tmp_path / "web" / "data" / "cities.json"
+    document = publish(tmp_path / "data", CITIES, settings, out)
+    delhi = city(document)
+    assert delhi["verdict"] is None and delhi["held"] == "Sensor under review."
+    assert delhi["bias"] == -90.0
+    assert (
+        document["baseline"]["left_out"] == ["Delhi"] and document["baseline"]["n"] == 0
+    )
+    assert document["baseline"]["with_held"]["n"] == 2

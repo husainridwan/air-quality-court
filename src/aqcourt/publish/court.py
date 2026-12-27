@@ -166,6 +166,71 @@ def _run(con, data: Path) -> dict:
     }
 
 
+def _simple_guess(con, city_id: str, lead_hours: float, minimum: int) -> dict | None:
+    """Forecast against "same as this hour yesterday", scored on the same readings.
+
+    Only forecasts made less than a day ahead are compared: an older forecast would be
+    up against a value that did not exist when it was made.
+    """
+    n, forecast_miss, guess_miss = con.execute(
+        """
+        SELECT count(*), avg(f.miss), avg(abs(y.value - f.truth))
+        FROM (
+            SELECT sensor_id, observed_at,
+                   any_value(observed_value) AS truth, avg(abs(error)) AS miss
+            FROM recent
+            WHERE city_id = ? AND reading_status = 'trusted' AND lead_hours < ?
+            GROUP BY sensor_id, observed_at
+        ) AS f
+        JOIN history AS y
+          ON y.sensor_id = f.sensor_id AND y.observed_at = f.observed_at - INTERVAL 24 HOUR
+        """,
+        [city_id, min(lead_hours, 24)],
+    ).fetchone()
+    if n < minimum:
+        return None
+    return {
+        "n": n,
+        "forecast_miss": _round(forecast_miss),
+        "guess_miss": _round(guess_miss),
+    }
+
+
+def _headline_contest(cities: list[dict]) -> dict:
+    """Pool the city comparisons, weighted by readings. Held cities stay out, and are named."""
+
+    def pool(chosen: list[dict]) -> dict:
+        total = sum(c["base"]["n"] for c in chosen)
+        if not total:
+            return {
+                "n": 0,
+                "cities": 0,
+                "wins": 0,
+                "forecast_miss": None,
+                "guess_miss": None,
+            }
+        return {
+            "n": total,
+            "cities": len(chosen),
+            "wins": sum(
+                c["base"]["forecast_miss"] < c["base"]["guess_miss"] for c in chosen
+            ),
+            "forecast_miss": _round(
+                sum(c["base"]["n"] * c["base"]["forecast_miss"] for c in chosen) / total
+            ),
+            "guess_miss": _round(
+                sum(c["base"]["n"] * c["base"]["guess_miss"] for c in chosen) / total
+            ),
+        }
+
+    scored = [c for c in cities if c["base"]]
+    return {
+        **pool([c for c in scored if not c["held"]]),
+        "left_out": [c["name"] for c in scored if c["held"]],
+        "with_held": pool(scored),
+    }
+
+
 def build_court(con, data: Path, cities: list[dict], settings: dict) -> dict:
     """Read the clean tables and return the whole document for the website."""
     site = settings["site"]
@@ -188,6 +253,11 @@ def build_court(con, data: Path, cities: list[dict], settings: dict) -> dict:
         f"SELECT city_id, observed_at, status FROM read_parquet({clean}) "
         f"UNION ALL SELECT city_id, observed_at, status FROM read_parquet({rejected})"
     )
+    # yesterday's values come from all the data, so the sitting's first day is not lost
+    con.execute(
+        f"CREATE OR REPLACE TEMPORARY VIEW history AS "
+        f"SELECT sensor_id, observed_at, value FROM read_parquet({clean}) WHERE status = 'trusted'"
+    )
     started = con.execute("SELECT min(observed_at) FROM recent").fetchone()[0]
     chart_start = end.replace(minute=0, second=0, microsecond=0) - timedelta(
         hours=site["chart_hours"] - 1
@@ -201,7 +271,12 @@ def build_court(con, data: Path, cities: list[dict], settings: dict) -> dict:
             con, cid, chart_start, site["chart_hours"], site["headline_lead_hours"]
         )
         enough = head["n"] >= settings["min_readings"]
-        code = verdict(head["bias"], head["mae_day"], site) if enough else None
+        held = site.get("held", {}).get(cid)
+        code = (
+            verdict(head["bias"], head["mae_day"], site)
+            if enough and not held
+            else None
+        )
         out.append(
             {
                 "id": cid,
@@ -217,6 +292,10 @@ def build_court(con, data: Path, cities: list[dict], settings: dict) -> dict:
                 "sensors": head["sensors"],
                 "n": head["n"],
                 "enough": enough,
+                "held": held.strip() if held else None,
+                "base": _simple_guess(
+                    con, cid, site["headline_lead_hours"], settings["min_readings"]
+                ),
                 "f": forecast,
                 "t": measured,
                 "mae": _by_notice(con, cid, settings["min_readings"]),
@@ -234,6 +313,7 @@ def build_court(con, data: Path, cities: list[dict], settings: dict) -> dict:
         },
         "sources": _sources(cities),
         "run": _run(con, data),
+        "baseline": _headline_contest(out),
         "cities": out,
     }
 

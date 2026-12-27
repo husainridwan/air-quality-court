@@ -80,10 +80,28 @@ def _stuck(params: dict) -> str:
     hours = int(params["hours"])
     if hours < 1:
         raise ValueError("stuck_value hours must be positive")
+    # A run of zeros can be real clean air. It is believed only when the city's other
+    # sensors read low over the same hours, and only up to a limit: a dead sensor
+    # that always says 0 must still be caught.
+    clean_air = "FALSE"
+    if "zero_clean_below_ug_m3" in params:
+        limit = float(params["zero_clean_below_ug_m3"])
+        longest = int(params["zero_hours"])
+        if longest <= hours:
+            raise ValueError("stuck_value zero_hours must be above hours")
+        clean_air = f"""
+            r.value = 0 AND r.run_hours < {longest} AND coalesce((
+                SELECT avg(o.value) FROM staged AS o
+                WHERE o.city_id = r.city_id AND o.sensor_id <> r.sensor_id
+                  AND o.observed_at BETWEEN r.first_at AND r.last_at
+                  AND o.value >= 0
+            ) <= {limit}, FALSE)
+        """
     return f"""
         WITH adjacent AS (
             SELECT
                 sensor_id,
+                city_id,
                 observed_at,
                 value,
                 lag(observed_at) OVER history AS previous_at,
@@ -98,7 +116,9 @@ def _stuck(params: dict) -> str:
         marked AS (
             SELECT
                 sensor_id,
+                city_id,
                 observed_at,
+                value,
                 CASE
                     WHEN previous_at = observed_at - INTERVAL '1 hour'
                         AND value IS NOT DISTINCT FROM previous_value
@@ -110,7 +130,9 @@ def _stuck(params: dict) -> str:
         numbered AS (
             SELECT
                 sensor_id,
+                city_id,
                 observed_at,
+                value,
                 sum(starts_run) OVER (
                     PARTITION BY sensor_id
                     ORDER BY observed_at
@@ -118,19 +140,30 @@ def _stuck(params: dict) -> str:
                 ) AS run_id
             FROM marked
         ),
-        counted AS (
+        runs AS (
             SELECT
                 sensor_id,
-                observed_at,
-                count(*) OVER (PARTITION BY sensor_id, run_id) AS run_hours
+                run_id,
+                count(*) AS run_hours,
+                any_value(city_id) AS city_id,
+                any_value(value) AS value,
+                min(observed_at) AS first_at,
+                max(observed_at) AS last_at
             FROM numbered
+            GROUP BY sensor_id, run_id
+            HAVING count(*) >= {hours}
+        ),
+        flagged AS (
+            SELECT sensor_id, run_id, run_hours
+            FROM runs AS r
+            WHERE NOT ({clean_air})
         )
         SELECT
-            sensor_id,
-            observed_at,
-            'same value for ' || run_hours || ' hours in a row' AS detail
-        FROM counted
-        WHERE run_hours >= {hours}
+            numbered.sensor_id,
+            numbered.observed_at,
+            'same value for ' || flagged.run_hours || ' hours in a row' AS detail
+        FROM numbered
+        JOIN flagged USING (sensor_id, run_id)
     """
 
 

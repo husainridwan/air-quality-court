@@ -39,6 +39,10 @@ Its shape is fixed by `contracts/court_site.schema.json`. The settings are under
   - `mae`: typical miss for forecasts made 0-24, 24-48 and 48-72 h ahead
   - `ev`: readings `[trusted, suspect, rejected]`
 
+  - `held`: why a verdict is being withheld (from `site.held` in `config/scoring.yml`), else `null`
+  - `base`: forecast and "same hour yesterday" misses on the same readings
+- `baseline`: those comparisons pooled over the cities that are not held
+
 A value that cannot be computed is `null`. Nothing is filled in.
 
 ## Credits and licences

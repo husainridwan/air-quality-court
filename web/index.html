@@ -94,6 +94,7 @@ p{margin:0;text-wrap:pretty}button{font:inherit;color:inherit;cursor:pointer}a{c
 .band h2{font-size:clamp(42px,5.6vw,84px)}
 #evidence{background:var(--baize)}
 .lede{margin-top:16px;max-width:40em;font-size:19px;color:#dfe2d0}
+.finding{margin-top:18px;max-width:34em;font:500 clamp(24px,2.6vw,34px)/1.25 Melodrama,Georgia,serif;border-left:4px solid var(--brass);padding-left:18px}.finding small{display:block;margin-top:8px;font:15px/1.5 Synonym,sans-serif;opacity:.8}.finding:empty{display:none}
 .hd{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}.pair{display:flex;flex-wrap:wrap;gap:10px 48px}.pair>div{max-width:210px}@media(min-width:960px){.hd{grid-template-columns:minmax(0,1fr) auto;gap:60px;align-items:end}}
 .pair div{font:500 clamp(64px,8vw,120px)/.9 Melodrama,Georgia,serif}
 .pair span{display:block;font:500 17px/1.4 Synonym,sans-serif;margin-top:8px}
@@ -155,7 +156,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--brass);text-decoration:
 </div></section>
 
 <section class="band" id="docket"><div class="in">
-<h2 id="dh">The docket</h2><p class="lede" style="color:#2f443a">Bars show how far the average forecast missed, in µg/m³. Left means it promised cleaner air than people got. Choose a case to walk back in and hear it.</p>
+<h2 id="dh">The docket</h2><p class="finding" id="finding"></p><p class="lede" style="color:#2f443a">Bars show how far the average forecast missed, in µg/m³. Left means it promised cleaner air than people got. Choose a case to walk back in and hear it.</p>
 <div class="dk"><div class="gl"><canvas id="globe" aria-hidden="true"></canvas><p>Drag to turn the globe. Taller pins mean bigger misses: violet too low, teal too high.</p></div><ol class="rows" id="rows"></ol></div>
 </div></section>
 
@@ -208,15 +209,15 @@ catch(e){console.error('data/cities.json did not load (locally: run make publish
  document.querySelector('#c0 p').textContent='The court records could not be loaded, so no case can be heard. Please try again later.';
  $('court').style.height='100svh';document.querySelectorAll('#c1,#c2,#c3,.case,#bar,#evidence,#docket,#pipeline,#method,.top nav,#about nav').forEach(x=>x.style.display='none');return}
 const D=J.cities,Q=J.rules,SCALE=210,MOTES=325;
-const V={u:['Understated','var(--low)','#6b4bc4'],o:['Overstated','var(--high)','#0b7f74'],h:['Holds up','var(--ok)','#7a6a3a'],m:['Misses both ways','var(--both)','#b8402c'],n:['No ruling','var(--soft)','#8a8a80']};
-const kind=c=>c.verdict||'n',sg=v=>v==null?'—':(v>0?'+':v<0?'−':'')+Math.abs(v),num=v=>v==null?'—':v,poss=n=>n+(n.endsWith('s')?'’':'’s');
+const V={u:['Understated','var(--low)','#6b4bc4'],o:['Overstated','var(--high)','#0b7f74'],h:['Holds up','var(--ok)','#7a6a3a'],m:['Misses both ways','var(--both)','#b8402c'],n:['No ruling','var(--soft)','#8a8a80'],r:['Under review','var(--soft)','#8a8a80']};
+const kind=c=>c.held?'r':c.verdict||'n',sg=v=>v==null?'—':(v>0?'+':v<0?'−':'')+Math.abs(v),num=v=>v==null?'—':v,poss=n=>n+(n.endsWith('s')?'’':'’s');
 // open on the city whose forecast missed by the most
 const miss=c=>c.verdict&&c.bias!=null?Math.abs(c.bias):-1,BIG=Math.max(1,...D.map(c=>miss(c)));
 let sel=D.reduce((b,c,i)=>miss(c)>miss(D[b])?i:b,0);const subs=[];
 const day=(s,o)=>new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC',...o});
-const say=c=>({n:`There are too few trusted readings for ${c.name} to reach a ruling (${c.n} of the ${Q.min_readings} needed).`,u:`The forecast ran ${-c.bias} µg/m³ below what ${poss(c.name)} monitors measured.`,o:`The forecast ran ${c.bias} µg/m³ above what ${poss(c.name)} monitors measured.`,h:`The forecast landed within ${Math.abs(c.bias)} µg/m³ of what ${poss(c.name)} monitors measured.`,m:`The forecast missed ${c.name} in both directions. The average gap of ${c.bias} µg/m³ hides it.`}[kind(c)]);
+const say=c=>({r:`No verdict for ${c.name} yet. ${c.held}`,n:`There are too few trusted readings for ${c.name} to reach a ruling (${c.n} of the ${Q.min_readings} needed).`,u:`The forecast ran ${-c.bias} µg/m³ below what ${poss(c.name)} monitors measured.`,o:`The forecast ran ${c.bias} µg/m³ above what ${poss(c.name)} monitors measured.`,h:`The forecast landed within ${Math.abs(c.bias)} µg/m³ of what ${poss(c.name)} monitors measured.`,m:`The forecast missed ${c.name} in both directions. The average gap of ${c.bias} µg/m³ hides it.`}[kind(c)]);
 $('chips').innerHTML=D.map((c,i)=>`<button data-i="${i}">${c.name}</button>`).join('');
-$('rows').innerHTML=D.map((c,i)=>{const w=c.bias==null?0:Math.min(50,Math.abs(c.bias)/BIG*50),k=kind(c);return `<li><button data-i="${i}"><b>${c.name}</b><em>${V[k][0]}</em><s><i style="width:${w}%;left:${c.bias<0?50-w:50}%;background:${V[k][2]}"></i></s><u>${sg(c.bias)}</u></button></li>`}).join('');
+$('rows').innerHTML=D.map((c,i)=>{const w=c.bias==null||c.held?0:Math.min(50,Math.abs(c.bias)/BIG*50),k=kind(c);return `<li><button data-i="${i}"><b>${c.name}</b><em>${V[k][0]}</em><s><i style="width:${w}%;left:${c.bias<0?50-w:50}%;background:${V[k][2]}"></i></s><u>${sg(c.held?null:c.bias)}</u></button></li>`}).join('');
 function chart(){
  const s=$('chart'),c=D[sel],W=s.clientWidth,H=s.clientHeight,l=40,r=8,t=14,b=30,n=c.f.length,all=c.f.concat(c.t).filter(v=>v!=null);
  s.setAttribute('aria-label',all.length?`Hourly PM2.5 for ${c.name}, forecast and measured, ${n} hours to ${day(J.sitting.end)}`:`No hourly values for ${c.name}`);
@@ -231,21 +232,24 @@ function chart(){
  s.innerHTML=h}
 // say so when the room cannot show the real amount
 const limits=c=>{const top=Math.max(c.claim??0,c.truth??0);return (top>SCALE?` The brass pans are full at ${SCALE} µg/m³; the real figure is ${top}.`:'')+(top>MOTES?` The motes stop at ${MOTES}.`:'')};
+const guess=c=>{const b=c.base;if(!b)return `<div><h3>Against a simple guess</h3><p class="note">Too few readings have a value from the day before to compare.</p></div>`;const top=Math.max(b.forecast_miss,b.guess_miss,1);return `<div><h3>Against a simple guess</h3>${[['Forecast',b.forecast_miss],['Same as yesterday',b.guess_miss]].map(([q,v])=>`<div class="hb"><span>${q}</span><i style="width:${v/top*100}%"></i><b>${v}</b></div>`).join('')}<p class="note">Typical miss in µg/m³ on the same ${b.n} readings. ${b.forecast_miss<b.guess_miss?'The forecast did better here.':b.forecast_miss>b.guess_miss?'Repeating yesterday’s reading did better here.':'Neither did better.'}</p></div>`};
 const notice=c=>{const [a,,z]=c.mae;return a==null||z==null?'There are not enough readings at every notice time to compare them.':z>a*1.1?'Forecasts made further ahead missed by more.':z<a*.9?'Forecasts made further ahead missed by less.':'A shorter wait did not make this forecast much better.'};
 function render(){
  const c=D[sel],k=kind(c),top=Math.max(1,...c.mae.filter(v=>v!=null)),who=c.sensors===1?'One sensor speaks for the city. It':`${c.sensors} sensors speak for the city. They`;
  document.querySelectorAll('[data-n]').forEach(e=>e.textContent=c.name);document.querySelectorAll('[data-c]').forEach(e=>e.textContent=num(c.claim));
  document.querySelector('[data-t]').textContent=c.truth==null?'No trusted readings arrived in this sitting.':`${who} averaged ${c.truth} µg/m³.`;
  $('stamp').textContent=V[k][0];$('stamp').style.color=V[k][1];$('rule').textContent=say(c);$('thin').textContent=((c.one?'Thin evidence: one sensor speaks for the whole city.':'')+limits(c)).trim();
- $('eh').textContent={u:`${c.name} breathed worse air than promised`,o:`${c.name} breathed cleaner air than promised`,h:`${poss(c.name)} forecast held up`,m:`${poss(c.name)} forecast missed both ways`,n:`${c.name}: not enough evidence`}[k];
+ $('eh').textContent={u:`${c.name} breathed worse air than promised`,o:`${c.name} breathed cleaner air than promised`,h:`${poss(c.name)} forecast held up`,m:`${poss(c.name)} forecast missed both ways`,n:`${c.name}: not enough evidence`,r:`${c.name}: verdict held`}[k];
  $('el').textContent=say(c)+` The chart shows the last ${J.chart.hours} hours; the shaded area is the gap between the two.`;
  $('ec').textContent=num(c.claim);$('et').textContent=num(c.truth);$('etl').textContent='µg/m³ measured by monitors';
- $('ex').innerHTML=`<div><h3>How far ahead it was made</h3>${['0 to 24 h','24 to 48 h','48 to 72 h'].map((q,i)=>`<div class="hb"><span>${q}</span><i style="width:${(c.mae[i]??0)/top*100}%"></i><b>${num(c.mae[i])}</b></div>`).join('')}<p class="note">Typical miss in µg/m³. ${notice(c)}</p></div><div><h3>Can the witness be trusted?</h3><div class="wit"><i style="flex:${c.ev[0]}"></i><i style="flex:${c.ev[1]}"></i><i style="flex:${c.ev[2]}"></i></div><p>${c.ev[0]} readings trusted, ${c.ev[1]} suspect, ${c.ev[2]} rejected.</p><p class="note" style="margin-top:12px">Claim, truth and bias come from the same ${c.n} readings, using forecasts made less than ${Q.headline_lead_hours} hours ahead.</p></div>`;
+ $('ex').innerHTML=`<div><h3>How far ahead it was made</h3>${['0 to 24 h','24 to 48 h','48 to 72 h'].map((q,i)=>`<div class="hb"><span>${q}</span><i style="width:${(c.mae[i]??0)/top*100}%"></i><b>${num(c.mae[i])}</b></div>`).join('')}<p class="note">Typical miss in µg/m³. ${notice(c)}</p></div>${guess(c)}<div><h3>Can the witness be trusted?</h3><div class="wit"><i style="flex:${c.ev[0]}"></i><i style="flex:${c.ev[1]}"></i><i style="flex:${c.ev[2]}"></i></div><p>${c.ev[0]} readings trusted, ${c.ev[1]} suspect, ${c.ev[2]} rejected.</p><p class="note" style="margin-top:12px">Claim, truth and bias come from the same ${c.n} readings, using forecasts made less than ${Q.headline_lead_hours} hours ahead.</p></div>`;
  document.querySelectorAll('#chips button').forEach((e,i)=>e.setAttribute('aria-pressed',i===sel));
  document.querySelectorAll('#rows button').forEach((e,i)=>e.setAttribute('aria-current',i===sel));
  const ch=$('chips'),b=ch.children[sel];ch.scrollTo({left:b.offsetLeft-ch.clientWidth/2+b.offsetWidth/2,behavior:'smooth'});chart()}
 const words=['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty'];
 const days=Math.round((Date.parse(J.sitting.end)-Date.parse(J.sitting.start))/864e5);
+const B=J.baseline;
+if(B.n)$('finding').innerHTML=`${B.guess_miss<B.forecast_miss?'“Same as this hour yesterday” beat the forecast.':'The forecast beat “same as this hour yesterday”.'} The guess missed by ${B.guess_miss} µg/m³ on average, the forecast by ${B.forecast_miss}. The forecast did better in ${B.wins} of ${B.cities} cities.<small>This sitting only, on ${B.n.toLocaleString('en-GB')} readings, with forecasts made under a day ahead. The guess has an advantage: it uses the same sensor it is judged by.${B.left_out.length?` ${B.left_out.join(', ')} is left out while under review; with it, the misses are ${B.with_held.guess_miss} and ${B.with_held.forecast_miss}.`:''}</small>`;
 $('dh').textContent=`${words[D.length]||D.length} ${D.length===1?'city':'cities'} on the docket`;
 $('mlead').textContent=` The headline figures use forecasts made less than ${Q.headline_lead_hours} hours ahead.`;
 $('mrule').textContent=`A bias within ${Q.cutoff_ug_m3} µg/m³ holds up, unless the typical miss is above ${Q.mixed_mae_ug_m3}: then it misses both ways. These cut-offs are provisional.`;
@@ -282,7 +286,7 @@ const P=(la,lo,k=1)=>{const p=la*Math.PI/180,l=(lo-lon)*Math.PI/180,q=lat*Math.P
 const paint=()=>{requestAnimationFrame(paint);if(!vis||!w)return;const e=calm.matches?1:.09;lon+=(tl-lon)*e;lat+=(ta-lat)*e;const k=[lon.toFixed(2),lat.toFixed(2),sel,land.length].join();if(k===key)return;key=k;
  g.clearRect(0,0,w,w);const gr=g.createRadialGradient(w*.4,w*.36,R*.1,w/2,w/2,R*1.05);gr.addColorStop(0,'#2a6a54');gr.addColorStop(1,'#0b2a20');g.fillStyle=gr;g.beginPath();g.arc(w/2,w/2,R,0,7);g.fill();
  g.fillStyle='#e9e2c6';for(const q of land){const o=P(q[0],q[1]);if(o[2]>0){const s=R*.0125*(.35+.65*o[2]);g.globalAlpha=.35+.6*o[2];g.beginPath();g.arc(o[0],o[1],s,0,7);g.fill()}}g.globalAlpha=1;
- D.map((c,i)=>[c,i,P(c.lat,c.lon)]).sort((a,b)=>a[2][2]-b[2][2]).forEach(([c,i,a])=>{if(a[2]<-.05)return;const b=P(c.lat,c.lon,1.03+.15*Math.min(1,Math.abs(c.bias??0)/BIG)),col={u:'#b49bff',o:'#3fd3c2',h:'#f4ead3',m:'#ff8a72',n:'#8a8a80'}[kind(c)];g.strokeStyle=col;g.lineWidth=i===sel?5:3;g.lineCap='round';g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.fillStyle=col;g.beginPath();g.arc(b[0],b[1],i===sel?8:5,0,7);g.fill();if(i===sel){g.strokeStyle='#10261d';g.lineWidth=2;g.stroke();g.font='600 26px Melodrama,Georgia,serif';g.textAlign=b[0]>w*.62?'right':'left';g.lineWidth=6;g.strokeStyle='#f4ead3';const tx=b[0]+(b[0]>w*.62?-14:14),ty=b[1]-10;g.strokeText(c.name,tx,ty);g.fillStyle='#10261d';g.fillText(c.name,tx,ty)}})};paint();
+ D.map((c,i)=>[c,i,P(c.lat,c.lon)]).sort((a,b)=>a[2][2]-b[2][2]).forEach(([c,i,a])=>{if(a[2]<-.05)return;const b=P(c.lat,c.lon,1.03+.15*Math.min(1,Math.abs(c.held?0:c.bias??0)/BIG)),col={u:'#b49bff',o:'#3fd3c2',h:'#f4ead3',m:'#ff8a72',n:'#8a8a80',r:'#8a8a80'}[kind(c)];g.strokeStyle=col;g.lineWidth=i===sel?5:3;g.lineCap='round';g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.fillStyle=col;g.beginPath();g.arc(b[0],b[1],i===sel?8:5,0,7);g.fill();if(i===sel){g.strokeStyle='#10261d';g.lineWidth=2;g.stroke();g.font='600 26px Melodrama,Georgia,serif';g.textAlign=b[0]>w*.62?'right':'left';g.lineWidth=6;g.strokeStyle='#f4ead3';const tx=b[0]+(b[0]>w*.62?-14:14),ty=b[1]-10;g.strokeText(c.name,tx,ty);g.fillStyle='#10261d';g.fillText(c.name,tx,ty)}})};paint();
 cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,tl,ta];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag){tl=drag[2]-(e.clientX-drag[0])*.4;ta=Math.max(-60,Math.min(60,drag[3]+(e.clientY-drag[1])*.3))}};cv.onpointerup=cv.onpointercancel=()=>drag=null;
 const go=i=>{const c=D[i];tl=lon+((c.lon-lon+540)%360+360)%360-180;ta=Math.max(-35,Math.min(45,c.lat*.7))};COURT.on(go);go(sel)}
 // the room reads window.COURT as soon as it runs, so it loads only now

@@ -8,4 +8,8 @@ site:
   chart_hours: 72           # hours drawn on the line chart
   cutoff_ug_m3: 10          # a bias beyond this is "Understated" or "Overstated"
   diagram: a/pipeline.svg   # your own drawing under web/; shown only once the file exists
+  held:                     # numbers are shown, but no verdict, until the reason is settled
+    beijing: >-
+      The only sensor reads far below the forecast, even on clean days, and nothing
+      independent shows which of the two is wrong.
   mixed_mae_ug_m3: 20       # bias inside the cut-off but typical miss above this: "Misses both ways"

@@ -82,7 +82,7 @@ p{margin:0;text-wrap:pretty}button{font:inherit;color:inherit;cursor:pointer}a{c
 <div class="cap" id="c0"><h1>The Air Quality Court</h1><p>Every pollution forecast has to face the air that actually turned up. Scroll to take your seat.</p></div>
 <div class="cap side" id="c1"><h2>The forecast makes its claim</h2><p>The model said <b data-n></b> would average <b data-c></b> µg/m³ of fine dust. The windows on this side show that air.</p><p>Each blue glass weight is 5 µg/m³ of claimed pollution.</p></div>
 <div class="cap side" id="c2"><h2>The monitors tell the truth</h2><p><span data-t></span> The windows on this side show the air people breathed.</p><p>Four motes drift in the light for every µg/m³ on each side of the room.</p></div>
-<div class="cap" id="c3"><div class="ruling" aria-live="polite"><div class="stamp" id="stamp"></div><p id="rule"></p><small id="thin"></small></div></div>
+<div class="cap" id="c3"><div class="ruling" aria-live="polite"><div class="stamp" id="stamp"></div><p id="rule"></p><p id="figs" hidden></p><small id="thin"></small></div></div>
 <div class="case"><button class="arrow" id="prev" aria-label="Previous city"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 3 5 9l6 6"/></svg></button><div class="chips" id="chips" role="group" aria-label="Choose a city"></div><button class="arrow" id="next" aria-label="Next city"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 3 6 6-6 6"/></svg></button></div>
 <div class="bar" id="bar"></div>
 </div>
@@ -95,6 +95,7 @@ p{margin:0;text-wrap:pretty}button{font:inherit;color:inherit;cursor:pointer}a{c
 #evidence{background:var(--baize)}
 .lede{margin-top:16px;max-width:40em;font-size:19px;color:#dfe2d0}
 .finding{margin-top:18px;max-width:34em;font:500 clamp(24px,2.6vw,34px)/1.25 Melodrama,Georgia,serif;border-left:4px solid var(--brass);padding-left:18px}.finding small{display:block;margin-top:8px;font:15px/1.5 Synonym,sans-serif;opacity:.8}.finding:empty{display:none}
+@media (max-width:820px){#figs[hidden]{display:block}}
 .hd{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}.pair{display:flex;flex-wrap:wrap;gap:10px 48px}.pair>div{max-width:210px}@media(min-width:960px){.hd{grid-template-columns:minmax(0,1fr) auto;gap:60px;align-items:end}}
 .pair div{font:500 clamp(64px,8vw,120px)/.9 Melodrama,Georgia,serif}
 .pair span{display:block;font:500 17px/1.4 Synonym,sans-serif;margin-top:8px}
@@ -168,10 +169,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--brass);text-decoration:
 <li><h3>Sources</h3><div class="node"><b>Open-Meteo</b><small>Hourly PM2.5 forecast: the claim</small></div><div class="node"><b>OpenAQ</b><small>Ground monitors: the truth</small></div></li>
 <li><h3>Ingest</h3><div class="node"><b>Python collectors</b><small>Retries with backoff, whole files or none</small></div><div class="node later"><b>A year of history</b><small>Planned: OpenAQ archive</small></div></li>
 <li><h3>Store</h3><div class="node"><b>Raw JSON, never edited</b><small>A git data branch, one file per fetch</small></div><div class="node later"><b>Object storage</b><small>Planned: the data lake</small></div></li>
-<li><h3>Process</h3><div class="node"><b>Contracts</b><small>A changed shape or unit stops the run</small></div><div class="node"><b>DuckDB tables</b><small>Staging, forecast-reading pairs, scores, in Parquet</small></div><div class="node"><b>Quality gate</b><small id="prules"></small></div><div class="node later"><b>dbt and PySpark</b><small>Planned: tested SQL, and a scale comparison</small></div></li>
+<li><h3>Process</h3><div class="node"><b>Contracts</b><small>A changed shape or unit stops the run</small></div><div class="node"><b>DuckDB tables</b><small>Staging, forecast-reading pairs, scores, in Parquet</small></div><div class="node"><b>Quality gate</b><small id="prules"></small></div><div class="node"><b>dbt models</b><small>Scores rebuilt in SQL and tested against the Python ones</small></div><div class="node later"><b>PySpark</b><small>Planned: scale comparison</small></div></li>
 <li><h3>Serve</h3><div class="node"><b>One checked file</b><small>cities.json, held to a contract</small></div><div class="node"><b>This courtroom</b><small>A static website</small></div><div class="node later"><b>BigQuery</b><small>Planned: the warehouse</small></div></li>
 </ol>
-<p class="across"><b>Orchestration:</b> GitHub Actions collects the data every day, then rebuilds and publishes this site. Airflow is planned to run every step in order.</p>
+<p class="across"><b>Orchestration:</b> GitHub Actions collects the data every day, then rebuilds and publishes this site. Airflow also runs the chain, with dbt tests, on a development machine; it does not feed this site yet.</p>
 <p class="across"><b>Checks:</b> automated tests on each stage; rejected readings are kept, with the reason.</p>
 <dl class="tally" id="tally"></dl>
 <p class="note" id="built" style="margin-top:18px"></p>
@@ -199,7 +200,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--brass);text-decoration:
 <div class="fine"><p id="sitting"></p><p>A study of forecast accuracy, not health advice. For air warnings, follow your local authority.</p><p>Poly Haven models and surfaces (CC0). Fonts by Indian Type Foundry via Fontshare. Coastlines from Natural Earth. Built with three.js.</p></div>
 </div></footer>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
 <script>
 (async()=>{
 const $=i=>document.getElementById(i);
@@ -290,7 +291,10 @@ const paint=()=>{requestAnimationFrame(paint);if(!vis||!w)return;const e=calm.ma
 cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,tl,ta];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag){tl=drag[2]-(e.clientX-drag[0])*.4;ta=Math.max(-60,Math.min(60,drag[3]+(e.clientY-drag[1])*.3))}};cv.onpointerup=cv.onpointercancel=()=>drag=null;
 const go=i=>{const c=D[i];tl=lon+((c.lon-lon+540)%360+360)%360-180;ta=Math.max(-35,Math.min(45,c.lat*.7))};COURT.on(go);go(sel)}
 // the room reads window.COURT as soon as it runs, so it loads only now
-await import('./court.js');
+// the two numbers as text: for narrow screens, where the boards are out of view, and if the room fails
+const figs=()=>{const c=D[sel];$('figs').textContent=`The claim: ${num(c.claim)} µg/m³ forecast. The truth: ${num(c.truth)} µg/m³ measured.`};COURT.on(figs);figs();
+try{await import('./court.js')}
+catch(e){console.error('the 3D room did not load',e);$('figs').hidden=false}
 })();
 </script>
 </body>

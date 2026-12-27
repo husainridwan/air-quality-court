@@ -32,7 +32,7 @@ COLUMNS = [
     ("Ingestion", None, [
         ("python", "Python collectors", "retries, atomic writes", True),
         ("githubactions", "GitHub Actions", "daily schedule", True),
-        ("apacheairflow", "Apache Airflow", "runs every step", False),
+        ("apacheairflow", "Apache Airflow", "runs it locally", True),
     ]),
     ("Data lake", "#b0713a", [
         ("json", "Raw JSON", "never edited", True),
@@ -46,10 +46,10 @@ COLUMNS = [
         ("apacheparquet", "Parquet", "clean tables", True),
         ("apachespark", "PySpark", "scale comparison", False),
     ]),
-    ("Warehouse", "#c99a2e", [
+    ("Models", "#c99a2e", [
+        ("dbt", "dbt", "tested SQL models", True),
+        ("star", "Model tables", "facts, dimension, mart", True),
         ("googlebigquery", "BigQuery", "partitioned by date", False),
-        ("dbt", "dbt", "tested SQL models", False),
-        ("star", "Star schema", "scores and dimensions", False),
     ]),
     ("Serving", None, [
         ("json", "cities.json", "held to a contract", True),
@@ -58,8 +58,8 @@ COLUMNS = [
     ]),
 ]
 BANDS = [
-    ("Orchestration", [("githubactions", "GitHub Actions collects daily, then rebuilds the site", True), ("apacheairflow", "Airflow runs the whole chain", False)]),
-    ("Quality and testing", [("pytest", "pytest on every stage", True), ("check", "contracts in and out", True), ("shield", "rejected rows kept with reasons", True)]),
+    ("Orchestration", [("githubactions", "GitHub Actions collects daily, then rebuilds the site", True), ("apacheairflow", "Airflow runs the chain locally", True)]),
+    ("Quality and testing", [("pytest", "pytest on every stage", True), ("check", "contracts in and out", True), ("shield", "rejected rows kept with reasons", True), ("dbt", "dbt tests", True)]),
     ("Security", [("key", "API key held in GitHub Secrets, never in the site", True)]),
 ]
 
@@ -108,7 +108,7 @@ def draw() -> str:
     height = bands_top + len(BANDS) * 62 + 62
     out = [
         f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {W} {height}' width='{W}' height='{height}'>",
-        "<title>Air Quality Court data pipeline: sources, ingestion, data lake, processing, warehouse, serving</title>",
+        "<title>Air Quality Court data pipeline: sources, ingestion, data lake, processing, models, serving</title>",
         f"<defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0 0 10 5 0 10Z' fill='{INK}'/></marker></defs>",
         f"<rect width='{W}' height='{height}' fill='#fdfbf5'/>",
         text(LEFT, 40, "The Air Quality Court: data pipeline", 26, INK, "font-weight='700'"),
@@ -127,8 +127,8 @@ def draw() -> str:
             out.append(text(x + 62, y + 32, label, 16, colour, "font-weight='700'"))
             out.append(text(x + 62, y + 54, note, 13, SOFT))
         if i:
-            # the warehouse is not built, so the arrows in and out of it are dashed
-            later = " stroke-dasharray='5 4' opacity='.45'" if "Warehouse" in (title, COLUMNS[i - 1][0]) else ""
+            # the site does not read the dbt tables yet, so the arrow from them is dashed
+            later = " stroke-dasharray='5 4' opacity='.45'" if COLUMNS[i - 1][0] == "Models" else ""
             out.append(f"<path d='M{x - GAP + 4} {TOP + CARD / 2}H{x - 4}' stroke='{INK}' stroke-width='2' marker-end='url(#a)'{later}/>")
     # what happens today: the scored tables are published straight to the website
     start = LEFT + 3 * (COL + GAP) + COL

@@ -1,0 +1,7 @@
+aqcourt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: data/warehouse/court.duckdb
+      threads: 2

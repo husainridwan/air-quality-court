@@ -1,0 +1,22 @@
+name: aqcourt-airflow
+
+services:
+  airflow:
+    build:
+      context: ..
+      dockerfile: airflow/Dockerfile
+    command: standalone                     
+    user: "${AIRFLOW_UID:-50000}:0"         
+    ports:
+      - "127.0.0.1:8080:8080"               
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      DO_NOT_TRACK: "1"
+    volumes:                                
+      - ./dags:/opt/airflow/dags
+      - ../src:/opt/project/src:ro
+      - ../config:/opt/project/config:ro
+      - ../contracts:/opt/project/contracts:ro
+      - ../dbt:/opt/project/dbt
+      - ../data:/opt/project/data
+      - ../web:/opt/project/web

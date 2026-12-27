@@ -1,0 +1,35 @@
+# with these built-in tests. The shape for one is shown; add the others.
+# stg_pairs.city_id: not_null
+# stg_pairs.reading_status: accepted_values trusted, suspect
+# dim_sensor.sensor_id: unique and not_null
+# fct_reading_lead.sensor_id: relationships to dim_sensor.sensor_id (no orphan facts)
+
+version: 2
+models:
+  - name: stg_pairs
+    columns:
+      - name: reading_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["trusted", "suspect"]
+
+      - name: city_id
+        data_tests:
+          - not_null
+
+  - name: dim_sensor
+    columns:
+      - name: sensor_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_reading_lead
+    columns:
+      - name: sensor_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_sensor')
+                field: sensor_id

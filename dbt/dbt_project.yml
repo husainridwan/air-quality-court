@@ -1,0 +1,14 @@
+name: aqcourt
+version: "1.0"
+profile: aqcourt
+model-paths: ["models"]
+test-paths: ["tests"]
+models:
+  aqcourt:
+    staging:
+      +materialized: view      # cheap to build, always fresh
+    marts:
+      +materialized: table     # computed once, read many times
+vars:
+  lead_bucket_hours: 24
+  min_readings: 30

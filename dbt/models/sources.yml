@@ -1,0 +1,10 @@
+version: 2
+sources:
+  - name: pipeline
+    tables:
+      - name: pairs
+        config:
+          external_location: "read_parquet('data/clean/pairs.parquet')"
+      - name: score_by_city
+        config:
+          external_location: "read_parquet('data/scored/score_by_city.parquet')"

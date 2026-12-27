@@ -1,0 +1,7 @@
+# The image needs only pyproject.toml and uv.lock. Keep secrets and bulk out of the build.
+.env
+.env.*
+.git
+.venv
+data
+web

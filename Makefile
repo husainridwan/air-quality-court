@@ -1,4 +1,4 @@
-.PHONY: setup test lint format snapshot measurements transform publish site
+.PHONY: setup test lint format snapshot measurements transform publish site dbt
 
 setup:
 	uv sync
@@ -27,3 +27,6 @@ publish:
 
 site:
 	uv run python -m http.server 8000 --directory web
+
+dbt:
+	uv run --group dbt dbt build --project-dir dbt --profiles-dir dbt

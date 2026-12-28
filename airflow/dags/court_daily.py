@@ -10,8 +10,10 @@ PYTHON = "PYTHONPATH=src /opt/airflow/pipeline-venv/bin/python"
 DBT = "/opt/airflow/pipeline-venv/bin/dbt"
 
 
-def step(task_id: str, command: str) -> BashOperator:
-    return BashOperator(task_id=task_id, bash_command=f"cd /opt/project && {command}")
+def step(task_id: str, command: str, **options) -> BashOperator:
+    return BashOperator(
+        task_id=task_id, bash_command=f"cd /opt/project && {command}", **options
+    )
 
 
 @dag(
@@ -31,10 +33,13 @@ def court_daily():
         (
             "tmp_dir=$(mktemp -d); "
             "trap 'rm -rf \"$tmp_dir\"' EXIT; "
-            f'git clone --depth 1 --branch data {REPO} "$tmp_dir"; '
-            "mkdir -p data/raw; "
+            f'git clone --depth 1 --branch data {REPO} "$tmp_dir" && '
+            f'{PYTHON} -m aqcourt.quality.freshness "$tmp_dir" && '
+            "mkdir -p data/raw && "
             'cp -rn "$tmp_dir/forecast" "$tmp_dir/measurements" data/raw/'
         ),
+        retries=6,  # late data: look again every 30 minutes, for 3 hours
+        retry_delay=timedelta(minutes=30),
     )
     transform = step("transform", f"{PYTHON} -m aqcourt.transform.run")
     dbt_build = step(

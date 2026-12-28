@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: mart_sensor_trust
+    columns:
+      - name: sensor_id
+        data_tests: [unique, not_null]
+      - name: grade
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [agrees, disagrees, patchy, unproven]
+
+unit_tests:
+  - name: trust_grades
+    description: Two sensors that differ by 40, one with no neighbour, and one that stopped reporting.
+    model: mart_sensor_trust
+    overrides:
+      vars:
+        min_readings: 2
+    given:
+      - input: ref('stg_readings')
+        rows:
+          - {sensor_id: 1, city_id: a, kind: low-cost, observed_at: "2026-12-01 00:00:00", value: 10, status: trusted}
+          - {sensor_id: 1, city_id: a, kind: low-cost, observed_at: "2026-12-01 01:00:00", value: 10, status: trusted}
+          - {sensor_id: 2, city_id: a, kind: low-cost, observed_at: "2026-12-01 00:00:00", value: 50, status: trusted}
+          - {sensor_id: 2, city_id: a, kind: low-cost, observed_at: "2026-12-01 01:00:00", value: 50, status: trusted}
+          - {sensor_id: 3, city_id: b, kind: reference, observed_at: "2026-12-01 00:00:00", value: 7, status: trusted}
+          - {sensor_id: 3, city_id: b, kind: reference, observed_at: "2026-12-01 01:00:00", value: 8, status: trusted}
+          - {sensor_id: 4, city_id: c, kind: low-cost, observed_at: "2026-12-01 00:00:00", value: 5, status: trusted}
+    expect:
+      rows:
+        - {sensor_id: 1, n_compared: 2, peer_gap: 40, grade: disagrees}
+        - {sensor_id: 2, n_compared: 2, peer_gap: 40, grade: disagrees}
+        - {sensor_id: 3, n_compared: 0, peer_gap: null, grade: unproven}
+        - {sensor_id: 4, n_compared: 0, peer_gap: null, grade: patchy}

@@ -12,3 +12,6 @@ models:
 vars:
   lead_bucket_hours: 24
   min_readings: 30
+  trust_min_completeness: 0.75
+  trust_min_trusted_share: 0.9
+  trust_max_peer_gap: 10      # ug/m3

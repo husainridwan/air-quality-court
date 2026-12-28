@@ -8,3 +8,9 @@ sources:
       - name: score_by_city
         config:
           external_location: "read_parquet('data/scored/score_by_city.parquet')"
+      - name: clean_readings
+        config:
+          external_location: "read_parquet('data/clean/measurements.parquet')"
+      - name: rejected_readings
+        config:
+          external_location: "read_parquet('data/quarantine/measurements.parquet')"

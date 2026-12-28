@@ -13,6 +13,7 @@ import httpx
 from aqcourt.config import load_yaml
 from aqcourt.ingest.files import write_json_atomic
 from aqcourt.ingest.http import get_json
+from aqcourt.ingest.record import finish_record
 
 RAW_ROOT = Path("data/raw/measurements")
 TIME_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
@@ -150,6 +151,7 @@ def run(
     days: int,
     sleep: Callable[[float], None] = time.sleep,
     page_size: int = PAGE_SIZE,
+    clock: Callable[[], datetime] = lambda: datetime.now(UTC),
 ) -> dict:
     """Save every monitor. A bad sensor is recorded; a bad key or rate limit stops the run."""
     record = {
@@ -160,6 +162,7 @@ def run(
         "failed": {},
         "aborted": None,
     }
+    written = []
     for monitor in monitors:
         sensor_id = monitor["sensor_id"]
         try:
@@ -176,7 +179,10 @@ def run(
             record["failed"][sensor_id] = str(error)
         else:
             record[result].append(sensor_id)
+            if result == "written":
+                written.append(snapshot_path(root, sensor_id, now))
 
+    finish_record(record, now, written, clock)
     run_time = now.astimezone(UTC)
     run_path = root / "_runs" / f"{run_time:%Y%m%dT%H%M%SZ}.json"
     write_json_atomic(run_path, record)

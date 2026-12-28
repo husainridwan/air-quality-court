@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 import pytest
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, ValidationError
 
 from aqcourt.config import load_yaml
 from aqcourt.publish.court import _sources, check, publish, verdict
@@ -297,3 +297,13 @@ def test_one_reference_monitor_is_enough(tmp_path):
 def test_two_low_cost_sensors_are_enough(tmp_path):
     got = verdict_is_provisional(tmp_path, (1, "low-cost"), (2, "low-cost"))
     assert got == (True, False)
+
+
+def test_a_publish_that_fails_leaves_the_old_file_untouched(tmp_path):
+    run(tmp_path, [pair(0, 5, 100, 80), pair(1, 5, 100, 80)])
+    out = tmp_path / "web" / "data" / "cities.json"
+    before = out.read_bytes()
+    broken = [{**CITIES[0], "lat": "not a number"}, CITIES[1]]
+    with pytest.raises(ValidationError):
+        publish(tmp_path / "data", broken, SETTINGS, out)
+    assert out.read_bytes() == before

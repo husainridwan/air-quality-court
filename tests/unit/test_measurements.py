@@ -198,3 +198,40 @@ def test_main_refuses_to_run_without_a_key(monkeypatch, capsys):
     monkeypatch.delenv("OPENAQ_API_KEY", raising=False)
     assert measurements.main([]) == 2
     assert "OPENAQ_API_KEY" in capsys.readouterr().out
+
+
+def test_a_timeout_on_one_sensor_is_recorded_and_the_rest_continue(tmp_path):
+    client, _ = fake_client(httpx.ReadTimeout("too slow"), (200, hours(1)))
+    record = measurements.run(
+        client, [MONITOR, OTHER], SETTINGS, tmp_path, NOW, 3, lambda _: None
+    )
+    assert list(record["failed"]) == [MONITOR["sensor_id"]]
+    assert record["written"] == [OTHER["sensor_id"]]
+    assert (record["status"], record["rows"]) == ("partial", 1)
+
+
+def test_a_rerun_fills_only_what_a_partial_run_missed(tmp_path):
+    client, _ = fake_client(httpx.ReadTimeout("too slow"), (200, hours(1)))
+    measurements.run(
+        client, [MONITOR, OTHER], SETTINGS, tmp_path, NOW, 3, lambda _: None
+    )
+    client, seen = fake_client((200, hours(1)))
+    record = measurements.run(
+        client, [MONITOR, OTHER], SETTINGS, tmp_path, NOW, 3, lambda _: None
+    )
+    assert record["written"] == [MONITOR["sensor_id"]]
+    assert record["skipped"] == [OTHER["sensor_id"]]
+    assert len(seen) == 1
+
+
+def test_an_answer_that_is_not_json_is_recorded_not_fatal(tmp_path):
+    client = httpx.Client(
+        transport=httpx.MockTransport(lambda _: httpx.Response(200, text="<html>")),
+        base_url="https://api.test/v3",
+    )
+    record = measurements.run(
+        client, [MONITOR], SETTINGS, tmp_path, NOW, 3, lambda _: None
+    )
+    assert list(record["failed"]) == [MONITOR["sensor_id"]]
+    assert record["status"] == "failed"
+    assert not list(tmp_path.glob("date=*/*.json"))

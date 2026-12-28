@@ -65,3 +65,14 @@ jobs:
             git commit -m "Raw data $(date -u +%Y-%m-%d)"
             git push origin data
           fi
+
+      # The raw files are already safe at this point, so a problem here must not fail the run.
+      - name: Keep a record of this run
+        if: ${{ !cancelled() && steps.restore.conclusion == 'success' }}
+        continue-on-error: true
+        run: |
+          uv run python -m aqcourt.monitoring.health record ../data-branch
+          cd ../data-branch
+          git add _runs/history.jsonl
+          git commit -m "Run record $(date -u +%Y-%m-%d)"
+          git push origin data

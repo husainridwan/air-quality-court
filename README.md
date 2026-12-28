@@ -53,6 +53,11 @@ Planned, not built: object storage, BigQuery, a year of history, PySpark.
   under load. Each forecast records when it was really fetched, so notice times stay correct.
 - This is a study of forecast accuracy, not health advice.
 
+## Operating it
+
+Each run is logged, row counts are kept on the `data` branch, and a GitHub issue is opened when a run fails or
+a collection is incomplete or unusually small. See [docs/runbook.md](docs/runbook.md).
+
 ## Run it
 
 You need [uv](https://docs.astral.sh/uv/), `make` and git. No API key is needed to rebuild from the

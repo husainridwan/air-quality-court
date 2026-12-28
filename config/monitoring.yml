@@ -1,0 +1,5 @@
+min_file_share: 0.9        # below this share of the expected files, a collection is incomplete
+min_rows_share: 0.7        # below this share of the usual row count, the volume is abnormal
+baseline_days: 7           # "usual" is the median of up to this many earlier days
+min_baseline_days: 3       # with less history than this, volume is not judged
+expected_by_utc_hour: 12   # before this hour, yesterday's collection still counts as current

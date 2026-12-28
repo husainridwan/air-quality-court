@@ -1,0 +1,29 @@
+name: CI
+
+# Test every change, whichever files it touches.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --locked --group dbt
+      - run: make lint
+      - run: make test
+
+      # dbt tests need real tables, so rebuild them from the collected data
+      - name: Get the collected data
+        run: |
+          git fetch --depth=1 origin data
+          git archive FETCH_HEAD | tar x -C data/raw
+      - run: make transform
+      - run: make dbt
+      - run: make publish

@@ -43,6 +43,7 @@ Planned, not built: object storage, BigQuery, a year of history, PySpark.
 - **Beijing has no verdict.** Its only sensor reads far below the forecast, and nothing independent shows
   which is wrong.
 - **Claim, truth and bias use the same readings**, so claim minus truth equals the bias.
+- **One low-cost sensor gives only a provisional verdict.** A single reference monitor, or two sensors, gives a full one.
 
 ## Limits
 

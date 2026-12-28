@@ -27,10 +27,18 @@ END = datetime(2026, 12, 20, 12, 0)
 
 
 def pair(
-    hours_before_end, lead, observed, forecast, sensor=1, status="trusted", city="delhi"
+    hours_before_end,
+    lead,
+    observed,
+    forecast,
+    sensor=1,
+    status="trusted",
+    city="delhi",
+    kind="low-cost",
 ):
     at = END - timedelta(hours=hours_before_end)
-    return (city, sensor, at, lead, observed, forecast, forecast - observed, status)
+    error = forecast - observed
+    return (city, sensor, at, lead, observed, forecast, error, status, kind)
 
 
 def run(tmp_path, pairs, readings=(), rejected=()):
@@ -38,10 +46,10 @@ def run(tmp_path, pairs, readings=(), rejected=()):
     con = connect()
     con.execute(
         "CREATE TABLE p (city_id VARCHAR, sensor_id BIGINT, observed_at TIMESTAMP, lead_hours DOUBLE, "
-        "observed_value DOUBLE, forecast_value DOUBLE, error DOUBLE, reading_status VARCHAR)"
+        "observed_value DOUBLE, forecast_value DOUBLE, error DOUBLE, reading_status VARCHAR, kind VARCHAR)"
     )
     if pairs:
-        con.executemany("INSERT INTO p VALUES (?,?,?,?,?,?,?,?)", pairs)
+        con.executemany("INSERT INTO p VALUES (?,?,?,?,?,?,?,?,?)", pairs)
     data = tmp_path / "data"
     for name in ("clean", "quarantine"):
         (data / name).mkdir(parents=True)
@@ -265,3 +273,27 @@ def test_a_held_city_has_numbers_and_a_reason_but_no_verdict(tmp_path):
         document["baseline"]["left_out"] == ["Delhi"] and document["baseline"]["n"] == 0
     )
     assert document["baseline"]["with_held"]["n"] == 2
+
+
+def verdict_is_provisional(tmp_path, *sensors):
+    """Publish Delhi with the given (sensor_id, kind) pairs and return (has a verdict, provisional)."""
+    pairs = [
+        pair(hour, 5, 100, 50, sensor=sensor, kind=kind)
+        for sensor, kind in sensors
+        for hour in (0, 1)
+    ]
+    delhi = city(run(tmp_path, pairs))
+    return delhi["verdict"] is not None, delhi["provisional"]
+
+
+def test_one_low_cost_sensor_gives_a_provisional_verdict(tmp_path):
+    assert verdict_is_provisional(tmp_path, (1, "low-cost")) == (True, True)
+
+
+def test_one_reference_monitor_is_enough(tmp_path):
+    assert verdict_is_provisional(tmp_path, (1, "reference")) == (True, False)
+
+
+def test_two_low_cost_sensors_are_enough(tmp_path):
+    got = verdict_is_provisional(tmp_path, (1, "low-cost"), (2, "low-cost"))
+    assert got == (True, False)

@@ -218,7 +218,7 @@ let sel=D.reduce((b,c,i)=>miss(c)>miss(D[b])?i:b,0);const subs=[];
 const day=(s,o)=>new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC',...o});
 const say=c=>({r:`No verdict for ${c.name} yet. ${c.held}`,n:`There are too few trusted readings for ${c.name} to reach a ruling (${c.n} of the ${Q.min_readings} needed).`,u:`The forecast ran ${-c.bias} µg/m³ below what ${poss(c.name)} monitors measured.`,o:`The forecast ran ${c.bias} µg/m³ above what ${poss(c.name)} monitors measured.`,h:`The forecast landed within ${Math.abs(c.bias)} µg/m³ of what ${poss(c.name)} monitors measured.`,m:`The forecast missed ${c.name} in both directions. The average gap of ${c.bias} µg/m³ hides it.`}[kind(c)]);
 $('chips').innerHTML=D.map((c,i)=>`<button data-i="${i}">${c.name}</button>`).join('');
-$('rows').innerHTML=D.map((c,i)=>{const w=c.bias==null||c.held?0:Math.min(50,Math.abs(c.bias)/BIG*50),k=kind(c);return `<li><button data-i="${i}"><b>${c.name}</b><em>${V[k][0]}</em><s><i style="width:${w}%;left:${c.bias<0?50-w:50}%;background:${V[k][2]}"></i></s><u>${sg(c.held?null:c.bias)}</u></button></li>`}).join('');
+$('rows').innerHTML=D.map((c,i)=>{const w=c.bias==null||c.held?0:Math.min(50,Math.abs(c.bias)/BIG*50),k=kind(c);return `<li><button data-i="${i}"><b>${c.name}</b><em>${V[k][0]}${c.provisional?' (provisional)':''}</em><s><i style="width:${w}%;left:${c.bias<0?50-w:50}%;background:${V[k][2]}"></i></s><u>${sg(c.held?null:c.bias)}</u></button></li>`}).join('');
 function chart(){
  const s=$('chart'),c=D[sel],W=s.clientWidth,H=s.clientHeight,l=40,r=8,t=14,b=30,n=c.f.length,all=c.f.concat(c.t).filter(v=>v!=null);
  s.setAttribute('aria-label',all.length?`Hourly PM2.5 for ${c.name}, forecast and measured, ${n} hours to ${day(J.sitting.end)}`:`No hourly values for ${c.name}`);
@@ -239,7 +239,7 @@ function render(){
  const c=D[sel],k=kind(c),top=Math.max(1,...c.mae.filter(v=>v!=null)),who=c.sensors===1?'One sensor speaks for the city. It':`${c.sensors} sensors speak for the city. They`;
  document.querySelectorAll('[data-n]').forEach(e=>e.textContent=c.name);document.querySelectorAll('[data-c]').forEach(e=>e.textContent=num(c.claim));
  document.querySelector('[data-t]').textContent=c.truth==null?'No trusted readings arrived in this sitting.':`${who} averaged ${c.truth} µg/m³.`;
- $('stamp').textContent=V[k][0];$('stamp').style.color=V[k][1];$('rule').textContent=say(c);$('thin').textContent=((c.one?'Thin evidence: one sensor speaks for the whole city.':'')+limits(c)).trim();
+ $('stamp').textContent=V[k][0];$('stamp').style.color=V[k][1];$('rule').textContent=say(c);$('thin').textContent=((c.provisional?'Provisional: one low-cost sensor speaks for the whole city.':c.one?'Thin evidence: one sensor speaks for the whole city.':'')+limits(c)).trim();
  $('eh').textContent={u:`${c.name} breathed worse air than promised`,o:`${c.name} breathed cleaner air than promised`,h:`${poss(c.name)} forecast held up`,m:`${poss(c.name)} forecast missed both ways`,n:`${c.name}: not enough evidence`,r:`${c.name}: verdict held`}[k];
  $('el').textContent=say(c)+` The chart shows the last ${J.chart.hours} hours; the shaded area is the gap between the two.`;
  $('ec').textContent=num(c.claim);$('et').textContent=num(c.truth);$('etl').textContent='µg/m³ measured by monitors';

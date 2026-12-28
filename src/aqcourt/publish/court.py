@@ -45,11 +45,12 @@ def _iso(moment) -> str:
 
 def _headline(con, city_id: str, lead_hours: float) -> dict:
     """Claim, truth, bias and typical miss from the SAME readings, so claim - truth = bias."""
-    n, sensors, claim, truth, mae = con.execute(
+    n, sensors, reference, claim, truth, mae = con.execute(
         """
-        SELECT count(*), count(DISTINCT sensor_id), avg(claim), avg(truth), avg(miss)
+        SELECT count(*), count(DISTINCT sensor_id), bool_or(kind = 'reference'),
+               avg(claim), avg(truth), avg(miss)
         FROM (
-            SELECT sensor_id, observed_at,
+            SELECT sensor_id, observed_at, any_value(kind) AS kind,
                    avg(forecast_value) AS claim, any_value(observed_value) AS truth,
                    avg(abs(error)) AS miss
             FROM recent
@@ -63,6 +64,7 @@ def _headline(con, city_id: str, lead_hours: float) -> dict:
     return {
         "n": n,
         "sensors": sensors,
+        "reference": bool(reference),
         "claim": claim,
         "truth": truth,
         # from the rounded pair, so the three numbers on the page always add up
@@ -284,6 +286,9 @@ def build_court(con, data: Path, cities: list[dict], settings: dict) -> dict:
                 "lat": city["lat"],
                 "lon": city["lon"],
                 "verdict": code,
+                "provisional": code is not None
+                and head["sensors"] == 1
+                and not head["reference"],
                 "bias": head["bias"],
                 "claim": head["claim"],
                 "truth": head["truth"],

@@ -38,7 +38,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "name", "lat", "lon", "verdict", "bias", "claim", "truth", "one", "mixed", "sensors", "n", "enough", "held", "base", "f", "t", "mae", "ev"],
+        "required": ["id", "name", "lat", "lon", "verdict", "provisional", "bias", "claim", "truth", "one", "mixed", "sensors", "n", "enough", "held", "base", "f", "t", "mae", "ev"],
         "properties": {
           "id": { "type": "string" },
           "name": { "type": "string" },
@@ -54,6 +54,7 @@
           "n": { "type": "integer", "minimum": 0 },
           "enough": { "type": "boolean" },
           "held": { "type": ["string", "null"] },
+          "provisional": { "type": "boolean" },
           "base": { "type": ["object", "null"], "required": ["n", "forecast_miss", "guess_miss"] },
           "f": { "$ref": "#/$defs/series" },
           "t": { "$ref": "#/$defs/series" },

@@ -31,8 +31,8 @@ The website recomputes this every day for the latest seven days, so its figures 
 | Check | JSON Schema contracts stop the run if a source changes shape |
 | Judge the readings | 8 rules mark each one trusted, suspect or rejected |
 | Model | DuckDB tables; dbt rebuilds the scores in SQL and tests that they equal the Python ones |
-| Publish | one contract-checked JSON file, deployed to GitHub Pages |
-| Orchestrate | GitHub Actions runs the public site. An Airflow DAG runs the same chain locally, where a failed dbt test blocks publishing |
+| Publish | only if the dbt tests pass: one contract-checked JSON file, deployed to GitHub Pages |
+| Orchestrate | GitHub Actions runs the public site. An Airflow DAG runs the same chain locally |
 
 Planned, not built: object storage, BigQuery, a year of history, PySpark.
 
@@ -48,15 +48,18 @@ Planned, not built: object storage, BigQuery, a year of history, PySpark.
 ## Limits
 
 - Several cities rest on a single sensor, and most sensors are low-cost ones.
-- The collection is scheduled for 06:30 UTC but has started 6 to 11 hours late every day. GitHub
-  [says scheduled runs can be delayed](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
-  under load. Each forecast records when it was really fetched, so notice times stay correct.
+- GitHub's own schedule started hours late here
+  ([GitHub says it can be delayed](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)),
+  so an outside scheduler starts the collection and GitHub's schedule is the backup. Each forecast records when it was really fetched, so notice times stay correct.
 - This is a study of forecast accuracy, not health advice.
 
 ## Operating it
 
 Each run is logged, row counts are kept on the `data` branch, and a GitHub issue is opened when a run fails or
 a collection is incomplete or unusually small. See [docs/runbook.md](docs/runbook.md).
+
+- [Data dictionary](docs/data-dictionary.md): what one row means in every table.
+- [Lineage and matching rules](docs/lineage.md): how a number on the site is worked out.
 
 ## Run it
 

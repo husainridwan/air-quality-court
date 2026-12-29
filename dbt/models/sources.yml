@@ -5,12 +5,59 @@ sources:
       - name: pairs
         config:
           external_location: "read_parquet('data/clean/pairs.parquet')"
+        columns:
+          - name: city_id
+            data_tests: [not_null]
+          - name: sensor_id
+            data_tests: [not_null]
+          - name: observed_at
+            data_tests: [not_null]
+          - name: fetched_at
+            data_tests: [not_null]
+          - name: lead_hours
+            data_tests: [not_null]
+          - name: observed_value
+            data_tests: [not_null]
+          - name: forecast_value
+            data_tests: [not_null]
+          - name: error
+            data_tests: [not_null]
+          - name: reading_status
+            data_tests: [not_null]
       - name: score_by_city
         config:
           external_location: "read_parquet('data/scored/score_by_city.parquet')"
       - name: clean_readings
         config:
           external_location: "read_parquet('data/clean/measurements.parquet')"
+        columns:
+          - name: sensor_id
+            data_tests: [not_null]
+          - name: city_id
+            data_tests: [not_null]
+          - name: observed_at
+            data_tests: [not_null]
+          - name: value
+            data_tests: [not_null]
+          - name: status
+            data_tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: [trusted, suspect]
       - name: rejected_readings
         config:
           external_location: "read_parquet('data/quarantine/measurements.parquet')"
+        columns:
+          - name: sensor_id
+            data_tests: [not_null]
+          - name: city_id
+            data_tests: [not_null]
+          - name: observed_at
+            data_tests: [not_null]
+          - name: status
+            data_tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: [rejected]

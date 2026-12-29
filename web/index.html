@@ -172,7 +172,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--brass);text-decoration:
 <li><h3>Process</h3><div class="node"><b>Contracts</b><small>A changed shape or unit stops the run</small></div><div class="node"><b>DuckDB tables</b><small>Staging, forecast-reading pairs, scores, in Parquet</small></div><div class="node"><b>Quality gate</b><small id="prules"></small></div><div class="node"><b>dbt models</b><small>Scores rebuilt in SQL and tested against the Python ones</small></div><div class="node later"><b>PySpark</b><small>Planned: scale comparison</small></div></li>
 <li><h3>Serve</h3><div class="node"><b>One checked file</b><small>cities.json, held to a contract</small></div><div class="node"><b>This courtroom</b><small>A static website</small></div><div class="node later"><b>BigQuery</b><small>Planned: the warehouse</small></div></li>
 </ol>
-<p class="across"><b>Orchestration:</b> GitHub Actions collects the data every day, then rebuilds and publishes this site. Airflow also runs the chain, with dbt tests, on a development machine; it does not feed this site yet.</p>
+<p class="across"><b>Orchestration:</b> GitHub Actions collects the data every day, then rebuilds and publishes this site. The site is rebuilt only if the dbt tests pass. Airflow also runs the same chain on a development machine.</p>
 <p class="across"><b>Checks:</b> automated tests on each stage; rejected readings are kept, with the reason.</p>
 <dl class="tally" id="tally"></dl>
 <p class="note" id="built" style="margin-top:18px"></p>

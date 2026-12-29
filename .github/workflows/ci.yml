@@ -27,3 +27,4 @@ jobs:
       - run: make transform
       - run: make dbt
       - run: make publish
+      - run: uv run python -m aqcourt.monitoring.dictionary   # the data dictionary must match the tables

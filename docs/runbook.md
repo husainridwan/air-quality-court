@@ -58,7 +58,9 @@ uv run python -m aqcourt.monitoring.health history data/raw/_runs/history.jsonl
 - **Fix:** the source changed shape. Decide how to read the new shape, then change the contract and code together.
   Never loosen a contract only to make the run pass.
 
-## dbt failed (CI or Airflow)
+## dbt failed (publishing, CI or Airflow)
+
+While publishing, a failed dbt test stops the update: the previous site stays up and an alert opens.
 
 - **Confirm:** the log names the model or test and the number of failing rows.
 - **Fix:** run `make transform && make dbt` locally and correct the model or the data rule.
@@ -67,7 +69,44 @@ uv run python -m aqcourt.monitoring.health history data/raw/_runs/history.jsonl
 
 - A failed build or publish leaves the previous site in place, so nothing is needed for those.
 - For a wrong but successful build: `git revert <commit>` and `git push`. The site rebuilds from the same raw data.
-- Raw data is never edited, so there is nothing to restore there.
+- Raw data is normally never edited. The one exception is below.
+
+## One bad raw file blocks every publish
+
+Every build reads all raw files, so one broken file keeps failing until it is removed.
+
+- **Confirm:** the log of "Publish the court" names the file.
+- **Path:** drop the `data/raw/` at the start of the path in the log. The `data` branch begins at `forecast/` or
+  `measurements/`.
+- **Fix:** remove only that file, in a new commit. Git history keeps the old copy.
+
+```sh
+git fetch origin data
+git worktree add ../data-fix origin/data
+git -C ../data-fix rm <measurements/date=.../file.json>
+git -C ../data-fix commit -m "Remove unreadable file"
+git -C ../data-fix push origin HEAD:data
+git worktree remove ../data-fix
+gh workflow run pages.yml      # a push to the data branch does not publish by itself
+```
+
+- **Do not** revert the whole day's commit: its other forecasts cannot be collected again.
+- **Then:** if the file is from today, rerun the collection. Write a note in `docs/incidents/`.
+
+## Rebuild everything from scratch
+
+Every table and the site can be rebuilt from the `data` branch, with no API key. The second command deletes your
+local raw files, so run it only if everything in them is also on the `data` branch:
+
+```sh
+git fetch origin data
+rm -rf data/raw/forecast data/raw/measurements && mkdir -p data/raw
+git archive origin/data | tar x -C data/raw
+make transform && make dbt && make publish
+```
+
+The bucket width and the minimum count are set twice, in `config/scoring.yml` and `dbt/dbt_project.yml`.
+Change both, or the "SQL equals Python" test blocks publishing.
 
 ## Scheduled workflows stopped
 

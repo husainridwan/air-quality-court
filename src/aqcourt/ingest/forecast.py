@@ -17,7 +17,10 @@ RAW_ROOT = Path("data/raw/forecast")
 
 
 def check_forecast(payload: dict) -> None:
-    """Raise ValueError unless hourly time and pm2_5 exist, match in length and hold a number."""
+    """Raise ValueError unless hourly time and pm2_5 exist, match in length and are mostly numbers.
+
+    An hour may be null: the far end of the forecast is sometimes not filled in yet.
+    """
     if not isinstance(payload, dict):
         raise ValueError("forecast must be an object")  # noqa: TRY004
     hourly = payload.get("hourly")
@@ -32,10 +35,14 @@ def check_forecast(payload: dict) -> None:
     if len(times) != len(values):
         raise ValueError("mismatched lengths")
     if not all(
-        isinstance(value, (int, float)) and not isinstance(value, bool)
+        value is None
+        or (isinstance(value, (int, float)) and not isinstance(value, bool))
         for value in values
     ):
-        raise ValueError("hourly pm2_5 must be numbers")
+        raise ValueError("hourly pm2_5 must be numbers or null")
+    filled = sum(value is not None for value in values)
+    if not filled or filled < len(values) / 2:
+        raise ValueError(f"hourly pm2_5 is mostly empty: {filled} of {len(values)}")
 
 
 def snapshot_path(root: Path, city_id: str, fetched_at: datetime) -> Path:

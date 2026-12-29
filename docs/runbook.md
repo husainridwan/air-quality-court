@@ -35,7 +35,7 @@ uv run python -m aqcourt.monitoring.health history data/raw/_runs/history.jsonl
 
 ## Some sensors failed
 
-- **Effect:** one failed sensor fails "Daily collection", so the site is **not** rebuilt that day.
+- **Effect:** "Daily collection" is marked failed and an alert opens. The site is still rebuilt from what arrived.
 - **Fix:** rerun `gh workflow run snapshot.yml` later; only the missing sensors are fetched.
 - **If it persists:** check the sensor on OpenAQ and consider removing it from `config/cities.yml`.
 
@@ -44,6 +44,13 @@ uv run python -m aqcourt.monitoring.health history data/raw/_runs/history.jsonl
 - **Confirm:** `health history`, and open a few of the day's files.
 - **Likely causes:** sensors offline, or the source returning shorter answers.
 - **Fix:** usually none. If it lasts, review the sensors.
+
+## Every forecast failed: "must be numbers" or "mostly empty"
+
+- **Confirm:** the run log in `forecast/_runs` shows the same message for all cities.
+- **Cause seen on 29 Dec 2026:** the source returned `null` for the last hours of its 5-day forecast.
+- **Fix:** open one response in a browser and see where the nulls are. A short empty tail is accepted by the code.
+- **Check:** rerun the collection; `health check` reports 0 problems.
 
 ## A contract failed
 
@@ -58,7 +65,7 @@ uv run python -m aqcourt.monitoring.health history data/raw/_runs/history.jsonl
 
 ## The published site is wrong (rollback)
 
-- A failed build leaves the previous site in place, so nothing is needed for failures.
+- A failed build or publish leaves the previous site in place, so nothing is needed for those.
 - For a wrong but successful build: `git revert <commit>` and `git push`. The site rebuilds from the same raw data.
 - Raw data is never edited, so there is nothing to restore there.
 

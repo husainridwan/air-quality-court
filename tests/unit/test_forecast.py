@@ -73,6 +73,20 @@ def test_broken_responses_are_rejected(payload):
         forecast.check_forecast(payload)
 
 
+def answer(*values):
+    return {"hourly": {"time": ["t"] * len(values), "pm2_5": list(values)}}
+
+
+def test_an_unfilled_end_of_the_forecast_is_accepted():
+    forecast.check_forecast(answer(1.0, 2.0, 3.0, None))
+
+
+@pytest.mark.parametrize("values", [(1.0, None, None), (1.0, "2", 3.0)])
+def test_a_mostly_empty_or_non_numeric_forecast_is_rejected(values):
+    with pytest.raises(ValueError):
+        forecast.check_forecast(answer(*values))
+
+
 def test_path_is_partitioned_by_utc_date(tmp_path):
     path = forecast.snapshot_path(tmp_path, "nairobi", NOW)
     assert path == tmp_path / "date=2026-12-15" / "nairobi.json"

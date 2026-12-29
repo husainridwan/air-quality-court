@@ -18,8 +18,8 @@ concurrency:
 
 jobs:
   build:
-    # a failed collection leaves yesterday's site in place
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    # Runs even after a failed collection, so whatever did arrive reaches the site.
+    # A broken file still fails the build here, and the previous site stays up.
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

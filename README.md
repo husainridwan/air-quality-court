@@ -38,7 +38,10 @@ The website recomputes this every day for the latest seven days, so its figures 
 | Publish | only if the dbt tests pass: one contract-checked JSON file, deployed to GitHub Pages |
 | Orchestrate | GitHub Actions runs the public site. An Airflow DAG runs the same chain locally |
 
-Planned, not built: object storage, BigQuery, a year of history, PySpark.
+BigQuery holds a copy of the clean tables, loaded by hand into a free sandbox with
+`scripts/export_bigquery.py`; it matched the source on counts and errors. The site does not read it.
+
+Planned, not built: object storage, automatic warehouse loads, a year of history, PySpark.
 
 ## Judgement calls
 

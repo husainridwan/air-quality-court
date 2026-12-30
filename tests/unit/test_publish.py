@@ -307,3 +307,41 @@ def test_a_publish_that_fails_leaves_the_old_file_untouched(tmp_path):
     with pytest.raises(ValidationError):
         publish(tmp_path / "data", broken, SETTINGS, out)
     assert out.read_bytes() == before
+
+
+def test_longer_notice_is_set_against_an_older_reading(tmp_path):
+    # 30 h notice: the value 2 days before counts, the better one from 1 day before must not
+    history = [yesterday(0, 100.0), yesterday(1, 100.0)]
+    history += [
+        ("delhi", END - timedelta(hours=h + 48), "trusted", 1, 60.0) for h in (0, 1)
+    ]
+    document = run(tmp_path, [pair(0, 30, 100, 70), pair(1, 30, 100, 130)], history)
+    under_a_day, one_day, two_days = city(document)["notice"]
+    assert under_a_day is None and two_days is None
+    assert one_day == {
+        "n": 2,
+        "forecast_miss": 30.0,
+        "guess_miss": 40.0,
+        "forecast_rmse": 30.0,
+        "guess_rmse": 40.0,
+        "skill": 0.25,
+    }
+
+
+def test_a_perfect_guess_gives_no_skill_score(tmp_path):
+    pairs = [pair(0, 5, 100, 70), pair(1, 5, 100, 110)]
+    document = run(tmp_path, pairs, [yesterday(0, 100.0), yesterday(1, 100.0)])
+    first = city(document)["notice"][0]
+    assert first["skill"] is None
+    assert first["forecast_rmse"] > first["forecast_miss"] == 20.0
+
+
+def test_a_held_city_is_left_out_of_the_pooled_notice_figures(tmp_path):
+    settings = {**SETTINGS, "site": {**SITE, "held": {"delhi": "Under review."}}}
+    pairs = [pair(0, 5, 100, 70), pair(1, 5, 100, 70)]
+    run(tmp_path, pairs, [yesterday(0, 90.0), yesterday(1, 90.0)])
+    out = tmp_path / "web" / "data" / "cities.json"
+    publish(tmp_path / "data", CITIES, settings, out)
+    document = json.loads(out.read_text())
+    assert city(document)["notice"][0]["n"] == 2
+    assert document["baseline"]["notice"] == [None, None, None]

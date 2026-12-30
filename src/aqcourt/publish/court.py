@@ -168,33 +168,64 @@ def _run(con, data: Path) -> dict:
     }
 
 
-def _simple_guess(con, city_id: str, lead_hours: float, minimum: int) -> dict | None:
-    """Forecast against "same as this hour yesterday", scored on the same readings.
+def _contest(con, city_id: str, bucket: int, below: float) -> dict | None:
+    """Forecast against "same hour, some days earlier", on the same trusted readings.
 
-    Only forecasts made less than a day ahead are compared: an older forecast would be
-    up against a value that did not exist when it was made.
+    Bucket 0 is under 24 h notice and is set against the value 1 day before the reading, bucket 1
+    against 2 days before, and so on: the newest same-hour value that existed when the forecast
+    was made. Values stay unrounded here, so cities can be pooled exactly.
     """
-    n, forecast_miss, guess_miss = con.execute(
-        """
-        SELECT count(*), avg(f.miss), avg(abs(y.value - f.truth))
+    days_back = bucket + 1
+    n, forecast_miss, guess_miss, forecast_sq, guess_sq = con.execute(
+        f"""
+        SELECT count(*), avg(f.miss), avg(abs(y.value - f.truth)),
+               avg(f.square), avg((y.value - f.truth) * (y.value - f.truth))
         FROM (
-            SELECT sensor_id, observed_at,
-                   any_value(observed_value) AS truth, avg(abs(error)) AS miss
+            SELECT sensor_id, observed_at, any_value(observed_value) AS truth,
+                   avg(abs(error)) AS miss, avg(error * error) AS square
             FROM recent
-            WHERE city_id = ? AND reading_status = 'trusted' AND lead_hours < ?
+            WHERE city_id = ? AND reading_status = 'trusted'
+              AND lead_hours >= ? AND lead_hours < ?
             GROUP BY sensor_id, observed_at
         ) AS f
         JOIN history AS y
-          ON y.sensor_id = f.sensor_id AND y.observed_at = f.observed_at - INTERVAL 24 HOUR
+          ON y.sensor_id = f.sensor_id
+         AND y.observed_at = f.observed_at - INTERVAL {24 * days_back} HOUR
         """,
-        [city_id, min(lead_hours, 24)],
+        [city_id, 24 * bucket, below],
     ).fetchone()
-    if n < minimum:
+    if not n:
         return None
     return {
         "n": n,
-        "forecast_miss": _round(forecast_miss),
-        "guess_miss": _round(guess_miss),
+        "forecast_miss": forecast_miss,
+        "guess_miss": guess_miss,
+        "forecast_sq": forecast_sq,
+        "guess_sq": guess_sq,
+    }
+
+
+def _pool(raw: list[dict]) -> dict | None:
+    """Join several contests, each weighted by its readings."""
+    total = sum(c["n"] for c in raw)
+    if not total:
+        return None
+    keys = ("forecast_miss", "guess_miss", "forecast_sq", "guess_sq")
+    return {"n": total, **{k: sum(c["n"] * c[k] for c in raw) / total for k in keys}}
+
+
+def _scored(raw: dict | None) -> dict | None:
+    """The figures the page shows. Skill is the share of the guess's miss that the forecast removes."""
+    if raw is None:
+        return None
+    guess = raw["guess_miss"]
+    return {
+        "n": raw["n"],
+        "forecast_miss": _round(raw["forecast_miss"]),
+        "guess_miss": _round(guess),
+        "forecast_rmse": _round(raw["forecast_sq"] ** 0.5),
+        "guess_rmse": _round(raw["guess_sq"] ** 0.5),
+        "skill": None if not guess else round(1 - raw["forecast_miss"] / guess, 2),
     }
 
 
@@ -266,6 +297,9 @@ def build_court(con, data: Path, cities: list[dict], settings: dict) -> dict:
     )
 
     out = []
+    pooled = [
+        [] for _ in range(LEAD_BUCKETS)
+    ]  # cities with a verdict allowed, per notice
     for city in cities:
         cid = city["city_id"]
         head = _headline(con, cid, site["headline_lead_hours"])
@@ -279,6 +313,18 @@ def build_court(con, data: Path, cities: list[dict], settings: dict) -> dict:
             if enough and not held
             else None
         )
+        contests = []
+        for bucket in range(LEAD_BUCKETS):
+            below = 24 * (bucket + 1)
+            if bucket == 0:
+                below = min(below, site["headline_lead_hours"])
+            raw = _contest(con, cid, bucket, below)
+            if raw and raw["n"] < settings["min_readings"]:
+                raw = None
+            contests.append(_scored(raw))
+            if raw and not held:
+                pooled[bucket].append(raw)
+        first_day = contests[0]
         out.append(
             {
                 "id": cid,
@@ -298,9 +344,9 @@ def build_court(con, data: Path, cities: list[dict], settings: dict) -> dict:
                 "n": head["n"],
                 "enough": enough,
                 "held": held.strip() if held else None,
-                "base": _simple_guess(
-                    con, cid, site["headline_lead_hours"], settings["min_readings"]
-                ),
+                "base": first_day
+                and {k: first_day[k] for k in ("n", "forecast_miss", "guess_miss")},
+                "notice": contests,
                 "f": forecast,
                 "t": measured,
                 "mae": _by_notice(con, cid, settings["min_readings"]),
@@ -318,7 +364,10 @@ def build_court(con, data: Path, cities: list[dict], settings: dict) -> dict:
         },
         "sources": _sources(cities),
         "run": _run(con, data),
-        "baseline": _headline_contest(out),
+        "baseline": {
+            **_headline_contest(out),
+            "notice": [_scored(_pool(raw)) for raw in pooled],
+        },
         "cities": out,
     }
 

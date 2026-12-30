@@ -39,6 +39,10 @@ The site's numbers come from `pairs` (and reading counts from clean and quaranti
 9. **A verdict** needs 30 readings and no hold. Bias below -10 is understated, above 10 overstated; otherwise a
    typical miss above 20 misses both ways, else it holds up.
 10. **Provisional:** the only sensor is a low-cost one.
+11. **The guess** for comparison repeats the same sensor's trusted reading from the same hour, 1 day earlier for
+    forecasts under 24 h ahead, 2 days for 24 to 48 h and 3 days for 48 to 72 h. Both are scored on the same readings.
+12. **Skill** is 1 minus forecast miss over guess miss. Errors are pooled across cities first (held cities out),
+    then divided. Below 30 readings, or with a guess miss of zero, there is no figure.
 
 The numbers in rules 7 to 9 live in `config/scoring.yml`.
 

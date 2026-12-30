@@ -7,19 +7,23 @@ forecasts on trial against what ground monitors measured, and checks whether the
 
 ## What it has found so far
 
-**Repeating yesterday's reading was closer than the forecast.** On the data collected from 15 to 27
-December 2026, "same as this hour yesterday" missed by **11.9 µg/m³** on average and the forecast by
-**18.7 µg/m³**. The forecast did better in **5 of 20 cities**.
+**Repeating an earlier reading was closer than the forecast, at one, two and three days' notice.** For 22 to 29
+December 2026, across 19 cities (Beijing is held out while its sensor is in doubt):
 
-Read it with care:
+| Forecast made | Compared with | Forecast miss | Guess miss | Skill |
+|---|---|---|---|---|
+| under 24 h ahead | same hour 1 day earlier | 15.0 | 11.1 | -0.36 |
+| 24 to 48 h ahead | 2 days earlier | 14.7 | 13.3 | -0.10 |
+| 48 to 72 h ahead | 3 days earlier | 15.2 | 14.0 | -0.09 |
 
-- It is under two weeks of data, from one season.
+Misses are mean absolute errors in µg/m³. Skill is 1 minus forecast miss over guess miss.
+
+- The forecast does not improve with less notice here; the guess does, so the gap is widest under a day ahead.
+- It is one week of one season, and hourly readings are far from independent.
 - The guess has an advantage: it uses the same sensor it is judged by. A forecast describes a grid area,
   a sensor one spot.
-- Only forecasts made less than 24 hours ahead are compared, on the same readings as the guess.
-- Without Beijing, whose sensor is in doubt, the forecast's miss is 16.2 µg/m³.
 
-The website recomputes this every day for the latest seven days, so its figures differ from these.
+The website recomputes this every day for the latest seven days, so its figures move.
 
 ## The pipeline
 
